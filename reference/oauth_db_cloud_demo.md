@@ -196,11 +196,11 @@ path <- oauth_db_cloud_demo(
 #> ── Databricks Shiny demo ───────────────────────────────────────────────────────
 #> Use your existing workspace and data permissions in an editable local Shiny
 #> app.
-#> ✔ Editable demo saved at /tmp/RtmpqnPdWd/databricks-demo-1a2f134bf6c2.
+#> ✔ Editable demo saved at /tmp/RtmpSiiqXk/databricks-demo-1a582bd4350c.
 #> Open the app code with:
-#> file.edit("/tmp/RtmpqnPdWd/databricks-demo-1a2f134bf6c2/app.R")
+#> file.edit("/tmp/RtmpSiiqXk/databricks-demo-1a582bd4350c/app.R")
 #> ℹ Resume this saved draft with:
-#> shinyOAuthDB::oauth_db_cloud_demo("databricks", path = "/tmp/RtmpqnPdWd/databricks-demo-1a2f134bf6c2")
+#> shinyOAuthDB::oauth_db_cloud_demo("databricks", path = "/tmp/RtmpSiiqXk/databricks-demo-1a582bd4350c")
 file.exists(file.path(path, "app.R"))
 #> [1] TRUE
 unlink(path, recursive = TRUE)
