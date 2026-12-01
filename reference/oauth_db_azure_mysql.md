@@ -125,18 +125,23 @@ has sign-in setup and a complete app.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-con <- oauth_db_azure_mysql(
-  auth$connection,
-  server = "example.mysql.database.azure.com",
-  database = "reporting",
-  user = "reporting-readers",
-  driver = "MariaDB ODBC 3.2 Driver",
-  ssl_ca = "path/to/azure-ca.pem"
-)
-output$rows <- shiny::renderTable({
-  connection <- con()
-  DBI::dbGetQuery(connection, "SELECT CURRENT_USER() AS database_user")
+shiny::testServer(function(input, output, session) {
+  # In an app, use auth from shinyOAuth::oauth_module_server().
+  auth <- list(connection = shiny::reactive(NULL))
+
+  con <- oauth_db_azure_mysql(
+    auth$connection,
+    server = "example.mysql.database.azure.com",
+    database = "reporting",
+    user = "reporting-readers",
+    driver = "MariaDB ODBC 3.2 Driver",
+    ssl_ca = "path/to/azure-ca.pem"
+  )
+  output$rows <- shiny::renderTable({
+    connection <- con()
+    DBI::dbGetQuery(connection, "SELECT CURRENT_USER() AS database_user")
+  })
+}, {
+  # Exercise server setup with a signed-out visitor.
 })
-} # }
 ```

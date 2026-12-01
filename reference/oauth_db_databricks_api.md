@@ -90,13 +90,18 @@ has sign-in setup and a complete app.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-databricks <- oauth_db_databricks_api(
-  auth$connection,
-  host = "example.cloud.databricks.com"
-)
-output$warehouses <- shiny::renderPrint({
-  databricks$call(brickster::db_sql_warehouse_list)
+shiny::testServer(function(input, output, session) {
+  # In an app, use auth from shinyOAuth::oauth_module_server().
+  auth <- list(connection = shiny::reactive(NULL))
+
+  databricks <- oauth_db_databricks_api(
+    auth$connection,
+    host = "example.cloud.databricks.com"
+  )
+  output$warehouses <- shiny::renderPrint({
+    databricks$call(brickster::db_sql_warehouse_list)
+  })
+}, {
+  # Exercise server setup with a signed-out visitor.
 })
-} # }
 ```

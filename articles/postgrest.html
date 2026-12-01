@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">shinyOAuthDB</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -227,7 +227,7 @@ through foreign keys.</p>
 <span><span class="fu">httr2</span><span class="fu">::</span><span class="fu"><a href="https://httr2.r-lib.org/reference/resp_headers.html" class="external-link">resp_header</a></span><span class="op">(</span><span class="va">response</span>, <span class="st">"Content-Range"</span><span class="op">)</span></span></code></pre></div>
 <p>Selections return one page. The server can impose a smaller page
 size; use its Content-Range header to inspect the returned range. Exact
-counts can be expensive for large tables. See <a href="https://docs.postgrest.org/en/stable/references/api/pagination_count.html" class="external-link">pagination
+counts can be expensive for large tables. See <a href="https://github.com/PostgREST/postgrest/blob/v14.13/docs/references/api/pagination_count.rst" class="external-link">pagination
 and count</a>.</p>
 <p>Selections return data frames where possible; embedded resources can
 produce nested data frames or list columns. Large integers stay as
@@ -288,7 +288,7 @@ it assume only the roles the API exposes. For example:</p>
 use one. Plan how to update signing keys when the provider rotates them;
 the demo takes a snapshot at startup. Terminate HTTPS at your API or
 reverse proxy.</p>
-<p>PostgREST’s <a href="https://docs.postgrest.org/en/v14/references/auth.html" class="external-link">authentication
+<p>PostgREST’s <a href="https://github.com/PostgREST/postgrest/blob/v14.13/docs/references/auth.rst" class="external-link">authentication
 guide</a> explains key formats and role extraction. PostgreSQL table
 grants and row policies still control which rows the role can
 access.</p>

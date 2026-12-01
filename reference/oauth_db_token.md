@@ -75,13 +75,18 @@ for token lifetime.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-bearer <- oauth_db_token(auth$connection, required_scopes = "all-apis")
-output$rows <- shiny::renderPrint({
-  brickster::db_sql_warehouse_list(
-    host = "example.cloud.databricks.com",
-    token = bearer()
-  )
+shiny::testServer(function(input, output, session) {
+  # In an app, use auth from shinyOAuth::oauth_module_server().
+  auth <- list(connection = shiny::reactive(NULL))
+
+  bearer <- oauth_db_token(auth$connection, required_scopes = "all-apis")
+  output$rows <- shiny::renderPrint({
+    brickster::db_sql_warehouse_list(
+      host = "example.cloud.databricks.com",
+      token = bearer()
+    )
+  })
+}, {
+  # Exercise server setup with a signed-out visitor.
 })
-} # }
 ```

@@ -112,13 +112,18 @@ runs a local OpenSearch and Keycloak example.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-search <- oauth_db_opensearch_api(auth$connection,
-  url = "https://search.example.org")
-output$results <- shiny::renderPrint({
-  search$search("orders", body = list(
-    size = 20L, query = list(term = list(country = "NL"))
-  ))$hits
+shiny::testServer(function(input, output, session) {
+  # In an app, use auth from shinyOAuth::oauth_module_server().
+  auth <- list(connection = shiny::reactive(NULL))
+
+  search <- oauth_db_opensearch_api(auth$connection,
+    url = "https://search.example.org")
+  output$results <- shiny::renderPrint({
+    search$search("orders", body = list(
+      size = 20L, query = list(term = list(country = "NL"))
+    ))$hits
+  })
+}, {
+  # Exercise server setup with a signed-out visitor.
 })
-} # }
 ```

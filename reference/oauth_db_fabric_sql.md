@@ -115,15 +115,20 @@ has sign-in setup and a complete app.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-con <- oauth_db_fabric_sql(
-  auth$connection,
-  server = "example.datawarehouse.fabric.microsoft.com",
-  database = "Reporting"
-)
-output$rows <- shiny::renderTable({
-  connection <- con()
-  DBI::dbGetQuery(connection, "SELECT TOP (20) name FROM sys.tables")
+shiny::testServer(function(input, output, session) {
+  # In an app, use auth from shinyOAuth::oauth_module_server().
+  auth <- list(connection = shiny::reactive(NULL))
+
+  con <- oauth_db_fabric_sql(
+    auth$connection,
+    server = "example.datawarehouse.fabric.microsoft.com",
+    database = "Reporting"
+  )
+  output$rows <- shiny::renderTable({
+    connection <- con()
+    DBI::dbGetQuery(connection, "SELECT TOP (20) name FROM sys.tables")
+  })
+}, {
+  # Exercise server setup with a signed-out visitor.
 })
-} # }
 ```

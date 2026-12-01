@@ -98,7 +98,8 @@ Turso](https://lukakoning.github.io/shinyOAuthDB/articles/libsql.html) ·
 
 ## Install
 
-Install the development version from GitHub:
+Until the first CRAN release is published, install shinyOAuthDB from
+GitHub:
 
 ``` r
 
@@ -108,6 +109,9 @@ if (!requireNamespace("remotes", quietly = TRUE)) {
 
 remotes::install_github("lukakoning/shinyOAuthDB")
 ```
+
+Once version 0.1.0 is available on CRAN, use
+`install.packages("shinyOAuthDB")`.
 
 ## Example usage with PostgreSQL
 

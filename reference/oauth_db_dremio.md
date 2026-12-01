@@ -125,11 +125,16 @@ for driver installation, provider settings and a complete Shiny app.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-con <- oauth_db_dremio(auth$connection, host = "dremio.example.org")
-output$rows <- shiny::renderTable({
-  connection <- con()
-  DBI::dbGetQuery(connection, "SELECT CURRENT_USER AS database_user")
+shiny::testServer(function(input, output, session) {
+  # In an app, use auth from shinyOAuth::oauth_module_server().
+  auth <- list(connection = shiny::reactive(NULL))
+
+  con <- oauth_db_dremio(auth$connection, host = "dremio.example.org")
+  output$rows <- shiny::renderTable({
+    connection <- con()
+    DBI::dbGetQuery(connection, "SELECT CURRENT_USER AS database_user")
+  })
+}, {
+  # Exercise server setup with a signed-out visitor.
 })
-} # }
 ```

@@ -76,16 +76,21 @@ has sign-in setup and a complete app.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-# Microsoft client configured with services = "kql":
-callback <- oauth_db_fabric(auth$connection, service = "kql")
-output$rows <- shiny::renderTable({
-  fabricQueryR::fabric_kql_query(
-    cluster = "https://example.kusto.fabric.microsoft.com",
-    database = "Events",
-    query = "Events | take 20",
-    token = callback()
-  )
+shiny::testServer(function(input, output, session) {
+  # In an app, use auth from shinyOAuth::oauth_module_server().
+  auth <- list(connection = shiny::reactive(NULL))
+
+  # Microsoft client configured with services = "kql":
+  callback <- oauth_db_fabric(auth$connection, service = "kql")
+  output$rows <- shiny::renderTable({
+    fabricQueryR::fabric_kql_query(
+      cluster = "https://example.kusto.fabric.microsoft.com",
+      database = "Events",
+      query = "Events | take 20",
+      token = callback()
+    )
+  })
+}, {
+  # Exercise server setup with a signed-out visitor.
 })
-} # }
 ```

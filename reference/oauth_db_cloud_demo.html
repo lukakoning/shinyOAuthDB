@@ -15,7 +15,7 @@ the guide doesn't create them."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">shinyOAuthDB</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -226,14 +226,23 @@ supply its ID manually. See the Databricks vignette for setup.</p>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
-<span class="r-in"><span><span class="fu">oauth_db_cloud_demo</span><span class="op">(</span><span class="st">"databricks"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu">oauth_db_cloud_demo</span><span class="op">(</span><span class="st">"fabric"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu">oauth_db_cloud_demo</span><span class="op">(</span><span class="st">"bigquery"</span>, action <span class="op">=</span> <span class="st">"files"</span>, path <span class="op">=</span> <span class="st">"my-bigquery-demo"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">path</span> <span class="op">&lt;-</span> <span class="fu">oauth_db_cloud_demo</span><span class="op">(</span><span class="st">"databricks"</span>, action <span class="op">=</span> <span class="st">"files"</span>, prompt <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/file.edit.html" class="external-link">file.edit</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">path</span>, <span class="st">"app.R"</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu">oauth_db_cloud_demo</span><span class="op">(</span><span class="st">"databricks"</span>, path <span class="op">=</span> <span class="va">path</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># Prepare an editable app in a temporary directory.</span></span></span>
+<span class="r-in"><span><span class="va">path</span> <span class="op">&lt;-</span> <span class="fu">oauth_db_cloud_demo</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  <span class="st">"databricks"</span>, action <span class="op">=</span> <span class="st">"files"</span>,</span></span>
+<span class="r-in"><span>  path <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span><span class="st">"databricks-demo-"</span><span class="op">)</span>, prompt <span class="op">=</span> <span class="cn">FALSE</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">Databricks Shiny demo</span> <span style="color: #00BBBB;">───────────────────────────────────────────────────────</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Use your existing workspace and data permissions in an editable local Shiny</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> app.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> Editable demo saved at <span style="color: #0000BB;">/tmp/RtmpqnPdWd/databricks-demo-1a2f134bf6c2</span>.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Open the app code with:</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> file.edit("/tmp/RtmpqnPdWd/databricks-demo-1a2f134bf6c2/app.R")</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Resume this saved draft with:</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> shinyOAuthDB::oauth_db_cloud_demo("databricks", path = "/tmp/RtmpqnPdWd/databricks-demo-1a2f134bf6c2")</span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/files.html" class="external-link">file.exists</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">path</span>, <span class="st">"app.R"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] TRUE</span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/unlink.html" class="external-link">unlink</a></span><span class="op">(</span><span class="va">path</span>, recursive <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

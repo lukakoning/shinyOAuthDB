@@ -91,3 +91,13 @@ preset doesn't use Azure CLI, managed identity or account keys.
 [`oauth_db_cosmos_api()`](https://lukakoning.github.io/shinyOAuthDB/reference/oauth_db_cosmos_api.md).
 [`vignette("cosmos", package = "shinyOAuthDB")`](https://lukakoning.github.io/shinyOAuthDB/articles/cosmos.md)
 has setup steps and a complete app.
+
+## Examples
+
+``` r
+client <- oauth_db_cosmos_client(
+  tenant_id = "00000000-0000-0000-0000-000000000001",
+  client_id = "example-client-id",
+  redirect_uri = "http://localhost:8100"
+)
+```

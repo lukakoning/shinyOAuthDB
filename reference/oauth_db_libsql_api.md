@@ -114,11 +114,16 @@ runs a local libSQL and Keycloak example.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-libsql <- oauth_db_libsql_api(auth$connection, "https://sqlite.example.org")
-output$rows <- shiny::renderTable({
-  libsql$query("SELECT id, total FROM orders WHERE country = :country LIMIT 20",
-    parameters = list(country = "NL"))
+shiny::testServer(function(input, output, session) {
+  # In an app, use auth from shinyOAuth::oauth_module_server().
+  auth <- list(connection = shiny::reactive(NULL))
+
+  libsql <- oauth_db_libsql_api(auth$connection, "https://sqlite.example.org")
+  output$rows <- shiny::renderTable({
+    libsql$query("SELECT id, total FROM orders WHERE country = :country LIMIT 20",
+      parameters = list(country = "NL"))
+  })
+}, {
+  # Exercise server setup with a signed-out visitor.
 })
-} # }
 ```

@@ -49,3 +49,14 @@ secret.
 [`oauth_db_databricks_client()`](https://lukakoning.github.io/shinyOAuthDB/reference/oauth_db_databricks_client.md).
 [`vignette("databricks", package = "shinyOAuthDB")`](https://lukakoning.github.io/shinyOAuthDB/articles/databricks.md)
 has sign-in setup and a complete app.
+
+## Examples
+
+``` r
+if (FALSE) { # interactive() && nzchar(Sys.getenv("OAUTHDB_DATABRICKS_HOST"))
+provider <- oauth_db_databricks_provider(
+  Sys.getenv("OAUTHDB_DATABRICKS_HOST"),
+  token_auth_style = "public"
+)
+}
+```

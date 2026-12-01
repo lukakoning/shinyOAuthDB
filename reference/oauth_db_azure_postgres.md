@@ -115,17 +115,22 @@ has sign-in setup and a complete app.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-con <- oauth_db_azure_postgres(
-  auth$connection,
-  host = "example.postgres.database.azure.com",
-  dbname = "reporting",
-  user = "reporting-readers",
-  sslrootcert = "path/to/root-ca.pem"
-)
-output$rows <- shiny::renderTable({
-  connection <- con()
-  DBI::dbGetQuery(connection, "SELECT current_user")
+shiny::testServer(function(input, output, session) {
+  # In an app, use auth from shinyOAuth::oauth_module_server().
+  auth <- list(connection = shiny::reactive(NULL))
+
+  con <- oauth_db_azure_postgres(
+    auth$connection,
+    host = "example.postgres.database.azure.com",
+    dbname = "reporting",
+    user = "reporting-readers",
+    sslrootcert = "path/to/root-ca.pem"
+  )
+  output$rows <- shiny::renderTable({
+    connection <- con()
+    DBI::dbGetQuery(connection, "SELECT current_user")
+  })
+}, {
+  # Exercise server setup with a signed-out visitor.
 })
-} # }
 ```

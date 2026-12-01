@@ -96,3 +96,17 @@ for connection requirements and options.
 [`oauth_db_microsoft_client()`](https://lukakoning.github.io/shinyOAuthDB/reference/oauth_db_microsoft_client.md).
 [`vignette("azure-sql", package = "shinyOAuthDB")`](https://lukakoning.github.io/shinyOAuthDB/articles/azure-sql.md)
 has sign-in setup and a complete app.
+
+## Examples
+
+``` r
+shiny::testServer(function(input, output, session) {
+  authorization <- shiny::reactive(NULL)
+  con <- oauth_db_sql_server(
+    authorization,
+    server = "sql.example.org",
+    database = "Reporting"
+  )
+  output$rows <- shiny::renderTable(DBI::dbGetQuery(con(), "SELECT 1"))
+}, {})
+```

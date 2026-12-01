@@ -187,12 +187,21 @@ supply its ID manually. See the Databricks vignette for setup.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-oauth_db_cloud_demo("databricks")
-oauth_db_cloud_demo("fabric")
-oauth_db_cloud_demo("bigquery", action = "files", path = "my-bigquery-demo")
-path <- oauth_db_cloud_demo("databricks", action = "files", prompt = FALSE)
-file.edit(file.path(path, "app.R"))
-oauth_db_cloud_demo("databricks", path = path)
-} # }
+# Prepare an editable app in a temporary directory.
+path <- oauth_db_cloud_demo(
+  "databricks", action = "files",
+  path = tempfile("databricks-demo-"), prompt = FALSE
+)
+#> 
+#> ── Databricks Shiny demo ───────────────────────────────────────────────────────
+#> Use your existing workspace and data permissions in an editable local Shiny
+#> app.
+#> ✔ Editable demo saved at /tmp/RtmpqnPdWd/databricks-demo-1a2f134bf6c2.
+#> Open the app code with:
+#> file.edit("/tmp/RtmpqnPdWd/databricks-demo-1a2f134bf6c2/app.R")
+#> ℹ Resume this saved draft with:
+#> shinyOAuthDB::oauth_db_cloud_demo("databricks", path = "/tmp/RtmpqnPdWd/databricks-demo-1a2f134bf6c2")
+file.exists(file.path(path, "app.R"))
+#> [1] TRUE
+unlink(path, recursive = TRUE)
 ```

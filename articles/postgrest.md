@@ -149,7 +149,7 @@ httr2::resp_header(response, "Content-Range")
 Selections return one page. The server can impose a smaller page size;
 use its Content-Range header to inspect the returned range. Exact counts
 can be expensive for large tables. See [pagination and
-count](https://docs.postgrest.org/en/stable/references/api/pagination_count.html).
+count](https://github.com/PostgREST/postgrest/blob/v14.13/docs/references/api/pagination_count.rst).
 
 Selections return data frames where possible; embedded resources can
 produce nested data frames or list columns. Large integers stay as
@@ -218,6 +218,6 @@ takes a snapshot at startup. Terminate HTTPS at your API or reverse
 proxy.
 
 PostgREST’s [authentication
-guide](https://docs.postgrest.org/en/v14/references/auth.html) explains
-key formats and role extraction. PostgreSQL table grants and row
-policies still control which rows the role can access.
+guide](https://github.com/PostgREST/postgrest/blob/v14.13/docs/references/auth.rst)
+explains key formats and role extraction. PostgreSQL table grants and
+row policies still control which rows the role can access.

@@ -21,7 +21,7 @@ about 4 GB of Docker memory.
 ## Values for your own server
 
 Install [MySQL
-Connector/ODBC](https://dev.mysql.com/doc/connector-odbc/en/connector-odbc-installation.html)
+Connector/ODBC](https://docs.oracle.com/cd/E17952_01/connector-odbc-en/connector-odbc-installation.html)
 9.2 or later with its OpenID Connect plugin. Your StarRocks 3.5+ server
 must accept JWT access tokens; the detailed server setup follows the
 app.
@@ -153,7 +153,7 @@ and pass the registered name as `driver`. On Unix, a driver library path
 may also be accepted by the driver manager. Windows requires the driver
 to be installed and registered. Set `plugin_dir` if the driver cannot
 find its installed authentication plugins. See MySQL’s [authentication
-options](https://dev.mysql.com/doc/connector-odbc/en/connector-odbc-configuration-authentication.html).
+options](https://docs.oracle.com/cd/E17952_01/connector-odbc-en/connector-odbc-configuration-authentication.html).
 
 Enable TLS for the StarRocks MySQL endpoint. The helper requires server
 identity verification; supply `ssl_ca` for a private CA. Use the

@@ -65,11 +65,16 @@ has sign-in setup and a complete app.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
 client <- oauth_db_bigquery_client(
-  client_id = Sys.getenv("OAUTHDB_CLIENT_ID"),
-  client_secret = Sys.getenv("OAUTHDB_CLIENT_SECRET"),
+  client_id = "example-client-id",
+  client_secret = "example-client-secret",
   redirect_uri = "http://localhost:8100"
 )
-} # }
+#> Warning: [shinyOAuth] - Configure allowed hosts for production
+#> ! No host allowlist configured via `options(shinyOAuth.allowed_hosts =
+#>   c(".example.com", "api.example.com"))`.
+#> ℹ Restricting hosts hardens redirect and API endpoint validation.
+#> ℹ See `?is_ok_host` for policy details and review the 'authentication-flow'
+#>   vignette
+#> This warning is displayed once per session.
 ```

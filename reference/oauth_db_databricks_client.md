@@ -75,12 +75,12 @@ has sign-in setup and a complete app.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
+if (FALSE) { # interactive() && nzchar(Sys.getenv("OAUTHDB_DATABRICKS_HOST")) && nzchar(Sys.getenv("OAUTHDB_CLIENT_ID"))
 client <- oauth_db_databricks_client(
-  host = "example.cloud.databricks.com",
+  host = Sys.getenv("OAUTHDB_DATABRICKS_HOST"),
   client_id = Sys.getenv("OAUTHDB_CLIENT_ID"),
   client_secret = Sys.getenv("OAUTHDB_CLIENT_SECRET"),
   redirect_uri = "http://localhost:8100"
 )
-} # }
+}
 ```

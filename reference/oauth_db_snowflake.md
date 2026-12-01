@@ -101,17 +101,22 @@ has sign-in setup and a complete app.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-con <- oauth_db_snowflake(
-  auth$connection,
-  server = "organization-account.snowflakecomputing.com",
-  role = "REPORTING_READER",
-  warehouse = "REPORTING_WH",
-  database = "ANALYTICS"
-)
-output$rows <- shiny::renderTable({
-  connection <- con()
-  DBI::dbGetQuery(connection, "SELECT CURRENT_USER(), CURRENT_ROLE()")
+shiny::testServer(function(input, output, session) {
+  # In an app, use auth from shinyOAuth::oauth_module_server().
+  auth <- list(connection = shiny::reactive(NULL))
+
+  con <- oauth_db_snowflake(
+    auth$connection,
+    server = "organization-account.snowflakecomputing.com",
+    role = "REPORTING_READER",
+    warehouse = "REPORTING_WH",
+    database = "ANALYTICS"
+  )
+  output$rows <- shiny::renderTable({
+    connection <- con()
+    DBI::dbGetQuery(connection, "SELECT CURRENT_USER(), CURRENT_ROLE()")
+  })
+}, {
+  # Exercise server setup with a signed-out visitor.
 })
-} # }
 ```

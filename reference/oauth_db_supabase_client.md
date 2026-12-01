@@ -75,12 +75,12 @@ For a third-party provider trusted directly by the project, supply that
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
+if (FALSE) { # interactive() && nzchar(Sys.getenv("OAUTHDB_SUPABASE_URL")) && nzchar(Sys.getenv("OAUTHDB_CLIENT_ID"))
 client <- oauth_db_supabase_client(
   url = Sys.getenv("OAUTHDB_SUPABASE_URL"),
   client_id = Sys.getenv("OAUTHDB_CLIENT_ID"),
   client_secret = Sys.getenv("OAUTHDB_CLIENT_SECRET"),
   redirect_uri = "http://localhost:8100"
 )
-} # }
+}
 ```

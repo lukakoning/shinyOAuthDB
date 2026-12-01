@@ -142,22 +142,28 @@ for Azure's Entra authentication.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-# Inside server(), with an OIDC client requesting openid, profile and database.read:
-con <- oauth_db_postgres(
-  auth$connection,
-  host = "postgres.example.org", dbname = "reporting",
-  user = function() {
-    reference <- shiny::req(auth$connection())
-    identity <- reference$identity(claims = "preferred_username")
-    shiny::req(identity$id_token_claims$preferred_username)
-  },
-  issuer = "https://login.example.org/realms/reporting",
-  scope = "database.read", sslrootcert = "path/to/ca.pem"
-)
-output$rows <- shiny::renderTable({
-  connection <- con()
-  DBI::dbGetQuery(connection, "SELECT current_user")
+if (FALSE) { # interactive() && nzchar(Sys.getenv("OAUTHDB_POSTGRES_ISSUER")) && requireNamespace("RPostgres", quietly = TRUE)
+shiny::testServer(function(input, output, session) {
+  # In an app, use auth from shinyOAuth::oauth_module_server().
+  auth <- list(connection = shiny::reactive(NULL))
+
+  con <- oauth_db_postgres(
+    auth$connection,
+    host = "postgres.example.org", dbname = "reporting",
+    user = function() {
+      reference <- shiny::req(auth$connection())
+      identity <- reference$identity(claims = "preferred_username")
+      shiny::req(identity$id_token_claims$preferred_username)
+    },
+    issuer = Sys.getenv("OAUTHDB_POSTGRES_ISSUER"),
+    scope = "database.read", sslrootcert = "path/to/ca.pem"
+  )
+  output$rows <- shiny::renderTable({
+    connection <- con()
+    DBI::dbGetQuery(connection, "SELECT current_user")
+  })
+}, {
+  # Exercise server setup with a signed-out visitor.
 })
-} # }
+}
 ```

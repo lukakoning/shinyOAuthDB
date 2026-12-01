@@ -38,3 +38,9 @@ External OAuth needs the external sign-in provider's configuration.
 [`oauth_db_snowflake_client()`](https://lukakoning.github.io/shinyOAuthDB/reference/oauth_db_snowflake_client.md).
 [`vignette("snowflake", package = "shinyOAuthDB")`](https://lukakoning.github.io/shinyOAuthDB/articles/snowflake.md)
 has sign-in setup and a complete app.
+
+## Examples
+
+``` r
+provider <- oauth_db_snowflake_provider("organization-account.snowflakecomputing.com")
+```

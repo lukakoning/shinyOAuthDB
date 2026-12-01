@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">shinyOAuthDB</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -85,7 +85,7 @@ GB of Docker memory.</p>
 <div class="section level2">
 <h2 id="values-for-your-own-server">Values for your own server<a class="anchor" aria-label="anchor" href="#values-for-your-own-server"></a>
 </h2>
-<p>Install <a href="https://dev.mysql.com/doc/connector-odbc/en/connector-odbc-installation.html" class="external-link">MySQL
+<p>Install <a href="https://docs.oracle.com/cd/E17952_01/connector-odbc-en/connector-odbc-installation.html" class="external-link">MySQL
 Connector/ODBC</a> 9.2 or later with its OpenID Connect plugin. Your
 StarRocks 3.5+ server must accept JWT access tokens; the detailed server
 setup follows the app.</p>
@@ -241,7 +241,7 @@ names with <code><a href="https://odbc.r-dbi.org/reference/odbcListDrivers.html"
 name as <code>driver</code>. On Unix, a driver library path may also be
 accepted by the driver manager. Windows requires the driver to be
 installed and registered. Set <code>plugin_dir</code> if the driver
-cannot find its installed authentication plugins. See MySQL’s <a href="https://dev.mysql.com/doc/connector-odbc/en/connector-odbc-configuration-authentication.html" class="external-link">authentication
+cannot find its installed authentication plugins. See MySQL’s <a href="https://docs.oracle.com/cd/E17952_01/connector-odbc-en/connector-odbc-configuration-authentication.html" class="external-link">authentication
 options</a>.</p>
 <p>Enable TLS for the StarRocks MySQL endpoint. The helper requires
 server identity verification; supply <code>ssl_ca</code> for a private

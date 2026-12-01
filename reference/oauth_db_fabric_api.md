@@ -104,18 +104,23 @@ has sign-in setup and a complete app.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-# Microsoft client configured with services = c("fabric", "onelake"):
-fabric <- oauth_db_fabric_api(auth$connection)
-lakehouse <- shiny::reactive({
-  fabric$call(
-    fabricQueryR::fabric_item,
-    workspace = "workspace-guid",
-    item = "lakehouse-guid"
-  )
+shiny::testServer(function(input, output, session) {
+  # In an app, use auth from shinyOAuth::oauth_module_server().
+  auth <- list(connection = shiny::reactive(NULL))
+
+  # Microsoft client configured with services = c("fabric", "onelake"):
+  fabric <- oauth_db_fabric_api(auth$connection)
+  lakehouse <- shiny::reactive({
+    fabric$call(
+      fabricQueryR::fabric_item,
+      workspace = "workspace-guid",
+      item = "lakehouse-guid"
+    )
+  })
+  output$rows <- shiny::renderTable({
+    lakehouse()$read_table("Orders", limit = 100L)
+  })
+}, {
+  # Exercise server setup with a signed-out visitor.
 })
-output$rows <- shiny::renderTable({
-  lakehouse()$read_table("Orders", limit = 100L)
-})
-} # }
 ```

@@ -120,18 +120,22 @@ For saved results and connection lifetime, see
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-# Inside server(); client configured for Azure PostgreSQL:
-con <- oauth_db_connect(
-  auth$connection,
-  connect = DBI::dbConnect,
-  drv = RPostgres::Postgres(),
-  token_arg = "password",
-  target = "postgres",
-  host = "example.postgres.database.azure.com",
-  dbname = "reporting",
-  user = "reporting-readers",
-  sslmode = "verify-full"
-)
-} # }
+shiny::testServer(function(input, output, session) {
+  # In an app, use auth from shinyOAuth::oauth_module_server().
+  auth <- list(connection = shiny::reactive(NULL))
+
+  con <- oauth_db_connect(
+    auth$connection,
+    connect = DBI::dbConnect,
+    drv = RPostgres::Postgres(),
+    token_arg = "password",
+    target = "postgres",
+    host = "example.postgres.database.azure.com",
+    dbname = "reporting",
+    user = "reporting-readers",
+    sslmode = "verify-full"
+  )
+}, {
+  # Exercise server setup with a signed-out visitor.
+})
 ```

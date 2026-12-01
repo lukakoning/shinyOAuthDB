@@ -137,14 +137,19 @@ helper.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-con <- oauth_db_cloud_sql_postgres(
-  auth$connection, host = "db.example.org", dbname = "reporting",
-  user = "analyst@example.org", sslrootcert = "server-ca.pem"
-)
-output$rows <- shiny::renderTable({
-  connection <- con()
-  DBI::dbGetQuery(connection, "SELECT current_user")
+shiny::testServer(function(input, output, session) {
+  # In an app, use auth from shinyOAuth::oauth_module_server().
+  auth <- list(connection = shiny::reactive(NULL))
+
+  con <- oauth_db_cloud_sql_postgres(
+    auth$connection, host = "db.example.org", dbname = "reporting",
+    user = "analyst@example.org", sslrootcert = "server-ca.pem"
+  )
+  output$rows <- shiny::renderTable({
+    connection <- con()
+    DBI::dbGetQuery(connection, "SELECT current_user")
+  })
+}, {
+  # Exercise server setup with a signed-out visitor.
 })
-} # }
 ```

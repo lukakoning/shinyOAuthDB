@@ -125,12 +125,17 @@ and metadata when changing users.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-graph <- oauth_db_neo4j_api(auth$connection,
-  url = "https://graph.example.org:7473", database = "neo4j")
-output$rows <- shiny::renderTable({
-  graph$query("MATCH (p:Person) WHERE p.country = $country RETURN p.name AS name LIMIT 20",
-    parameters = list(country = "NL"))
+shiny::testServer(function(input, output, session) {
+  # In an app, use auth from shinyOAuth::oauth_module_server().
+  auth <- list(connection = shiny::reactive(NULL))
+
+  graph <- oauth_db_neo4j_api(auth$connection,
+    url = "https://graph.example.org:7473", database = "neo4j")
+  output$rows <- shiny::renderTable({
+    graph$query("MATCH (p:Person) WHERE p.country = $country RETURN p.name AS name LIMIT 20",
+      parameters = list(country = "NL"))
+  })
+}, {
+  # Exercise server setup with a signed-out visitor.
 })
-} # }
 ```

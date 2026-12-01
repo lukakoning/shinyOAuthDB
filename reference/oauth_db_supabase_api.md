@@ -110,12 +110,17 @@ has setup instructions and a complete Shiny app.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-supabase <- oauth_db_supabase_api(auth$connection,
-  url = Sys.getenv("OAUTHDB_SUPABASE_URL"),
-  api_key = Sys.getenv("OAUTHDB_SUPABASE_KEY"))
-output$rows <- shiny::renderTable({
-  supabase$select("orders", order = "id.asc", limit = 20L)
+shiny::testServer(function(input, output, session) {
+  # In an app, use auth from shinyOAuth::oauth_module_server().
+  auth <- list(connection = shiny::reactive(NULL))
+
+  supabase <- oauth_db_supabase_api(auth$connection,
+    url = "https://project.example.org",
+    api_key = "sb_publishable_example")
+  output$rows <- shiny::renderTable({
+    supabase$select("orders", order = "id.asc", limit = 20L)
+  })
+}, {
+  # Exercise server setup with a signed-out visitor.
 })
-} # }
 ```

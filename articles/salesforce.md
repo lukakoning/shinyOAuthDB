@@ -43,10 +43,10 @@ field and record access still comes from Salesforce. Data Cloud also
 needs the relevant license, query permissions, and access to the chosen
 data space. Requesting an OAuth scope does not grant those permissions.
 
-See Salesforce’s [OAuth registration
-guide](https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/apexcode/intro_oauth_and_connected_apps.htm)
+See Salesforce’s [OAuth settings
+guide](https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.configure_external_client_app_oauth_settings.htm&type=5)
 and [OAuth scope
-definitions](https://developer.salesforce.com/docs/atlas.en-us.mobile_sdk.meta/pages/oauth_scope_parameter_values.htm).
+definitions](https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.remoteaccess_oauth_scopes.htm&type=5).
 
 ## Collect the settings
 
@@ -197,10 +197,9 @@ not preserve decimal precision.
 
 SOQL is supplied as written. The helper does not interpolate parameters,
 create DBI connections, or implement CRM record mutations. See
-Salesforce’s [Query
-resource](https://developer.salesforce.com/docs/platform/api-rest/guide/dome-query.html)
-and [Query More
-Results](https://developer.salesforce.com/docs/platform/api-rest/guide/resources-query-more-results.html).
+Salesforce’s Query and Query More Results sections of the [REST API
+Developer
+Guide](https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/api_rest.pdf).
 
 ## Query Data Cloud with bound parameters
 
@@ -231,10 +230,9 @@ and times also stay as strings; nested values use list columns. See
 for other result conversions and raw metadata.
 
 The client submits once, polls the query ID and fetches remaining rows
-with offsets. See the [Query API
-overview](https://developer.salesforce.com/docs/data/data-cloud-query-guide/references/data-cloud-query-api-reference/c360a-api-queryservices-overview.html)
-and [Query Connect
-example](https://developer.salesforce.com/docs/data/connectapi/guide/query-use-case.html).
+with offsets. In the Salesforce developer documentation, see the Data
+360 Query API overview and the Query Connect use case for larger
+results.
 
 ## Token renewal and query lifetime
 

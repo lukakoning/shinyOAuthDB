@@ -117,12 +117,17 @@ decimal precision; combine it with `exact = TRUE` when needed.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-crm <- oauth_db_salesforce_api(
-  auth$connection, "https://example.my.salesforce.com"
-)
-output$rows <- shiny::renderTable({
-  crm$query("SELECT Id, Name FROM Account LIMIT 20")
+shiny::testServer(function(input, output, session) {
+  # In an app, use auth from shinyOAuth::oauth_module_server().
+  auth <- list(connection = shiny::reactive(NULL))
+
+  crm <- oauth_db_salesforce_api(
+    auth$connection, "https://example.my.salesforce.com"
+  )
+  output$rows <- shiny::renderTable({
+    crm$query("SELECT Id, Name FROM Account LIMIT 20")
+  })
+}, {
+  # Exercise server setup with a signed-out visitor.
 })
-} # }
 ```

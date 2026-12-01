@@ -107,15 +107,19 @@ runs a local Quack and Keycloak example.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-# Inside server(), using a client for the Quack server's issuer and audience:
-con <- oauth_db_duckdb(
-  auth$connection, host = "duckdb.example.org", port = 443,
-  required_scopes = "quack:read"
-)
-output$rows <- shiny::renderTable({
-  connection <- con()
-  DBI::dbGetQuery(connection, "SELECT * FROM orders LIMIT 20")
+shiny::testServer(function(input, output, session) {
+  # In an app, use auth from shinyOAuth::oauth_module_server().
+  auth <- list(connection = shiny::reactive(NULL))
+
+  con <- oauth_db_duckdb(
+    auth$connection, host = "duckdb.example.org", port = 443,
+    required_scopes = "quack:read"
+  )
+  output$rows <- shiny::renderTable({
+    connection <- con()
+    DBI::dbGetQuery(connection, "SELECT * FROM orders LIMIT 20")
+  })
+}, {
+  # Exercise server setup with a signed-out visitor.
 })
-} # }
 ```

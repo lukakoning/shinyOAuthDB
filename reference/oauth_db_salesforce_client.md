@@ -80,3 +80,16 @@ permissions.
 [`oauth_db_salesforce_data_cloud_api()`](https://lukakoning.github.io/shinyOAuthDB/reference/oauth_db_salesforce_data_cloud_api.md).
 [`vignette("salesforce", package = "shinyOAuthDB")`](https://lukakoning.github.io/shinyOAuthDB/articles/salesforce.md)
 has registration steps and a complete app.
+
+## Examples
+
+``` r
+if (FALSE) { # interactive() && nzchar(Sys.getenv("OAUTHDB_CLIENT_ID")) && nzchar(Sys.getenv("OAUTHDB_CLIENT_SECRET"))
+client <- oauth_db_salesforce_client(
+  client_id = Sys.getenv("OAUTHDB_CLIENT_ID"),
+  client_secret = Sys.getenv("OAUTHDB_CLIENT_SECRET"),
+  redirect_uri = "http://localhost:8100",
+  data_cloud = TRUE
+)
+}
+```

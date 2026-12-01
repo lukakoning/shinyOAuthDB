@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">shinyOAuthDB</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -122,8 +122,8 @@ object, field and record access still comes from Salesforce. Data Cloud
 also needs the relevant license, query permissions, and access to the
 chosen data space. Requesting an OAuth scope does not grant those
 permissions.</p>
-<p>See Salesforce’s <a href="https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/apexcode/intro_oauth_and_connected_apps.htm" class="external-link">OAuth
-registration guide</a> and <a href="https://developer.salesforce.com/docs/atlas.en-us.mobile_sdk.meta/pages/oauth_scope_parameter_values.htm" class="external-link">OAuth
+<p>See Salesforce’s <a href="https://help.salesforce.com/s/articleView?language=en_US&amp;id=xcloud.configure_external_client_app_oauth_settings.htm&amp;type=5" class="external-link">OAuth
+settings guide</a> and <a href="https://help.salesforce.com/s/articleView?language=en_US&amp;id=xcloud.remoteaccess_oauth_scopes.htm&amp;type=5" class="external-link">OAuth
 scope definitions</a>.</p>
 </div>
 <div class="section level2">
@@ -268,9 +268,8 @@ and exponent notation. This works across outer and child pages and with
 precision.</p>
 <p>SOQL is supplied as written. The helper does not interpolate
 parameters, create DBI connections, or implement CRM record mutations.
-See Salesforce’s <a href="https://developer.salesforce.com/docs/platform/api-rest/guide/dome-query.html" class="external-link">Query
-resource</a> and <a href="https://developer.salesforce.com/docs/platform/api-rest/guide/resources-query-more-results.html" class="external-link">Query
-More Results</a>.</p>
+See Salesforce’s Query and Query More Results sections of the <a href="https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/api_rest.pdf" class="external-link">REST
+API Developer Guide</a>.</p>
 </div>
 <div class="section level2">
 <h2 id="query-data-cloud-with-bound-parameters">Query Data Cloud with bound parameters<a class="anchor" aria-label="anchor" href="#query-data-cloud-with-bound-parameters"></a>
@@ -297,9 +296,9 @@ Dates and times also stay as strings; nested values use list columns.
 See <code><a href="../reference/oauth_db_salesforce_data_cloud_api.html">?oauth_db_salesforce_data_cloud_api</a></code> for other result
 conversions and raw metadata.</p>
 <p>The client submits once, polls the query ID and fetches remaining
-rows with offsets. See the <a href="https://developer.salesforce.com/docs/data/data-cloud-query-guide/references/data-cloud-query-api-reference/c360a-api-queryservices-overview.html" class="external-link">Query
-API overview</a> and <a href="https://developer.salesforce.com/docs/data/connectapi/guide/query-use-case.html" class="external-link">Query
-Connect example</a>.</p>
+rows with offsets. In the Salesforce developer documentation, see the
+Data 360 Query API overview and the Query Connect use case for larger
+results.</p>
 </div>
 <div class="section level2">
 <h2 id="token-renewal-and-query-lifetime">Token renewal and query lifetime<a class="anchor" aria-label="anchor" href="#token-renewal-and-query-lifetime"></a>

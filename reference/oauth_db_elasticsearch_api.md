@@ -133,13 +133,18 @@ APIs need a different client.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-search <- oauth_db_elasticsearch_api(auth$connection,
-  url = "https://search.example.org",
-  client_secret = Sys.getenv("OAUTHDB_ELASTICSEARCH_REALM_SECRET"))
-output$rows <- shiny::renderPrint({
-  search$sql("SELECT country, total FROM orders WHERE country = ?",
-    parameters = list("NL"))$rows
+shiny::testServer(function(input, output, session) {
+  # In an app, use auth from shinyOAuth::oauth_module_server().
+  auth <- list(connection = shiny::reactive(NULL))
+
+  search <- oauth_db_elasticsearch_api(auth$connection,
+    url = "https://search.example.org",
+    client_secret = "example-realm-secret")
+  output$rows <- shiny::renderPrint({
+    search$sql("SELECT country, total FROM orders WHERE country = ?",
+      parameters = list("NL"))$rows
+  })
+}, {
+  # Exercise server setup with a signed-out visitor.
 })
-} # }
 ```
