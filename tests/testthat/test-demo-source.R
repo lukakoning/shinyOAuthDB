@@ -67,6 +67,13 @@ test_that("saved demo source metadata follows package updates while keeping app 
   reference <- NULL
   suppressMessages(oauth_db_demo("postgrest", action = "files", path = path))
   expect_false(file.exists(file.path(source, "github-ref")))
+  expect_identical(
+    readLines(file.path(source, "version")),
+    as.character(utils::packageVersion("shinyOAuthDB"))
+  )
+  writeLines("0.1.0", file.path(source, "version"))
+  expect_silent(.odb_demo_source_ready(path))
+  writeLines("0.1.0.9000", file.path(source, "version"))
   expect_error(
     .odb_demo_source_ready(path),
     "Supply package_source",
@@ -79,7 +86,14 @@ test_that("saved demo source metadata follows package updates while keeping app 
 test_that("archive-based development demos generate working start commands", {
   commands <- character()
   docker_calls <- list()
+  installed_version <- .odb_package_version
   local_mocked_bindings(
+    .odb_package_version = function(package) {
+      if (package == "shinyOAuthDB") {
+        return(package_version("0.1.0.9000"))
+      }
+      installed_version(package)
+    },
     .odb_demo_package_reference = function() NULL,
     .odb_demo_docker = function() "docker",
     .odb_demo_command = function(docker, args, check = TRUE) {
@@ -88,7 +102,7 @@ test_that("archive-based development demos generate working start commands", {
     }
   )
   local_mocked_bindings(
-    cli_code = function(lines, ...) {
+    cli_verbatim = function(lines, ...) {
       commands <<- c(commands, lines)
       invisible(NULL)
     },
@@ -100,7 +114,7 @@ test_that("archive-based development demos generate working start commands", {
   source <- withr::local_tempdir()
   dir.create(file.path(source, "shinyOAuthDB"))
   writeLines(
-    c("Package: shinyOAuthDB", "Version: 0.0.0.9000"),
+    c("Package: shinyOAuthDB", "Version: 0.1.0.9000"),
     file.path(source, "shinyOAuthDB", "DESCRIPTION")
   )
   withr::with_dir(
