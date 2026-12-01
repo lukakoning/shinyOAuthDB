@@ -33,6 +33,14 @@ The function discovers the workspace's sign-in endpoints over HTTPS.
 Choose \code{token_auth_style} to match the app registration: \code{"header"} for
 a client with a secret, or \code{"public"} for one registered without a secret.
 }
+\examples{
+\dontshow{if (interactive() && nzchar(Sys.getenv("OAUTHDB_DATABRICKS_HOST"))) withAutoprint(\{ # examplesIf}
+provider <- oauth_db_databricks_provider(
+  Sys.getenv("OAUTHDB_DATABRICKS_HOST"),
+  token_auth_style = "public"
+)
+\dontshow{\}) # examplesIf}
+}
 \seealso{
 \code{\link[=oauth_db_databricks_client]{oauth_db_databricks_client()}}.
 \code{vignette("databricks", package = "shinyOAuthDB")} has sign-in setup

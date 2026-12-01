@@ -38,23 +38,28 @@
 #' username changes, lost permissions, sign-out and session end close it.
 #' Complete a transaction on the connection that started it; get the next
 #' operation's connection through `con()`.
-#' @examples
-#' \dontrun{
-#' con <- oauth_db_cockroachdb(
-#'   auth$connection,
-#'   host = "cluster.example.org", dbname = "reporting",
-#'   user = function() {
-#'     reference <- shiny::req(auth$connection())
-#'     identity <- reference$identity(claims = "preferred_username")
-#'     shiny::req(identity$id_token_claims$preferred_username)
-#'   },
-#'   sslrootcert = "path/to/ca.pem"
-#' )
-#' output$rows <- shiny::renderTable({
-#'   connection <- con()
-#'   DBI::dbGetQuery(connection, "SELECT current_user")
+#' @examplesIf requireNamespace("RPostgres", quietly = TRUE)
+#' shiny::testServer(function(input, output, session) {
+#'   # In an app, use auth from shinyOAuth::oauth_module_server().
+#'   auth <- list(connection = shiny::reactive(NULL))
+#'
+#'   con <- oauth_db_cockroachdb(
+#'     auth$connection,
+#'     host = "cluster.example.org", dbname = "reporting",
+#'     user = function() {
+#'       reference <- shiny::req(auth$connection())
+#'       identity <- reference$identity(claims = "preferred_username")
+#'       shiny::req(identity$id_token_claims$preferred_username)
+#'     },
+#'     sslrootcert = "path/to/ca.pem"
+#'   )
+#'   output$rows <- shiny::renderTable({
+#'     connection <- con()
+#'     DBI::dbGetQuery(connection, "SELECT current_user")
+#'   })
+#' }, {
+#'   # Exercise server setup with a signed-out visitor.
 #' })
-#' }
 #' @seealso `vignette("cockroachdb", package = "shinyOAuthDB")`.
 #' @export
 oauth_db_cockroachdb <- function(

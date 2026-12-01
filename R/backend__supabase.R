@@ -29,14 +29,19 @@
 #' writes and POST function calls don't retry automatically. HTTPS is
 #' required, including for self-hosted projects.
 #' @examples
-#' \dontrun{
-#' supabase <- oauth_db_supabase_api(auth$connection,
-#'   url = Sys.getenv("OAUTHDB_SUPABASE_URL"),
-#'   api_key = Sys.getenv("OAUTHDB_SUPABASE_KEY"))
-#' output$rows <- shiny::renderTable({
-#'   supabase$select("orders", order = "id.asc", limit = 20L)
+#' shiny::testServer(function(input, output, session) {
+#'   # In an app, use auth from shinyOAuth::oauth_module_server().
+#'   auth <- list(connection = shiny::reactive(NULL))
+#'
+#'   supabase <- oauth_db_supabase_api(auth$connection,
+#'     url = "https://project.example.org",
+#'     api_key = "sb_publishable_example")
+#'   output$rows <- shiny::renderTable({
+#'     supabase$select("orders", order = "id.asc", limit = 20L)
+#'   })
+#' }, {
+#'   # Exercise server setup with a signed-out visitor.
 #' })
-#' }
 #' @seealso [oauth_db_supabase_client()], [oauth_db_postgrest_api()].
 #'   `vignette("supabase", package = "shinyOAuthDB")` has setup instructions
 #'   and a complete Shiny app.
@@ -114,15 +119,13 @@ oauth_db_supabase_api <- function(
 #'
 #' For a third-party provider trusted directly by the project, supply that
 #' `provider` or use `shinyOAuth::oauth_client()`.
-#' @examples
-#' \dontrun{
+#' @examplesIf interactive() && nzchar(Sys.getenv("OAUTHDB_SUPABASE_URL")) && nzchar(Sys.getenv("OAUTHDB_CLIENT_ID"))
 #' client <- oauth_db_supabase_client(
 #'   url = Sys.getenv("OAUTHDB_SUPABASE_URL"),
 #'   client_id = Sys.getenv("OAUTHDB_CLIENT_ID"),
 #'   client_secret = Sys.getenv("OAUTHDB_CLIENT_SECRET"),
 #'   redirect_uri = "http://localhost:8100"
 #' )
-#' }
 #' @seealso [oauth_db_supabase_api()].
 #'   `vignette("supabase", package = "shinyOAuthDB")`.
 #' @export

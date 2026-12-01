@@ -48,14 +48,14 @@ For Azure Databricks using Microsoft Entra tokens, use
 \code{\link[=oauth_db_microsoft_client]{oauth_db_microsoft_client()}} with \code{services = "databricks_entra"}.
 }
 \examples{
-\dontrun{
+\dontshow{if (interactive() && nzchar(Sys.getenv("OAUTHDB_DATABRICKS_HOST")) && nzchar(Sys.getenv("OAUTHDB_CLIENT_ID"))) withAutoprint(\{ # examplesIf}
 client <- oauth_db_databricks_client(
-  host = "example.cloud.databricks.com",
+  host = Sys.getenv("OAUTHDB_DATABRICKS_HOST"),
   client_id = Sys.getenv("OAUTHDB_CLIENT_ID"),
   client_secret = Sys.getenv("OAUTHDB_CLIENT_SECRET"),
   redirect_uri = "http://localhost:8100"
 )
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=oauth_db_databricks_provider]{oauth_db_databricks_provider()}}.

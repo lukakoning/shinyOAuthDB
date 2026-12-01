@@ -48,15 +48,13 @@ integration. The requested role must match the role used by
 as Entra or Okta, configure a shinyOAuth client for that provider instead.
 }
 \examples{
-\dontrun{
 client <- oauth_db_snowflake_client(
   server = "organization-account.snowflakecomputing.com",
   role = "REPORTING_READER",
-  client_id = Sys.getenv("OAUTHDB_CLIENT_ID"),
-  client_secret = Sys.getenv("OAUTHDB_CLIENT_SECRET"),
+  client_id = "example-client-id",
+  client_secret = "example-client-secret",
   redirect_uri = "http://localhost:8100"
 )
-}
 }
 \seealso{
 \code{\link[=oauth_db_snowflake]{oauth_db_snowflake()}}, \code{\link[=oauth_db_snowflake_provider]{oauth_db_snowflake_provider()}}.

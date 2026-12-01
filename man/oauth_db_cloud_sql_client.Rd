@@ -41,13 +41,11 @@ Google sign-in and token renewal use shinyOAuth; the database helper doesn't
 read Application Default Credentials or start the Cloud SQL Auth Proxy.
 }
 \examples{
-\dontrun{
 client <- oauth_db_cloud_sql_client(
-  client_id = Sys.getenv("OAUTHDB_CLIENT_ID"),
-  client_secret = Sys.getenv("OAUTHDB_CLIENT_SECRET"),
+  client_id = "example-client-id",
+  client_secret = "example-client-secret",
   redirect_uri = "http://localhost:8100"
 )
-}
 }
 \seealso{
 \code{\link[=oauth_db_cloud_sql_postgres]{oauth_db_cloud_sql_postgres()}}.

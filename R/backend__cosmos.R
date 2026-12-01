@@ -25,6 +25,12 @@
 #' The preset doesn't use Azure CLI, managed identity or account keys.
 #' @seealso [oauth_db_cosmos_api()]. `vignette("cosmos", package =
 #'   "shinyOAuthDB")` has setup steps and a complete app.
+#' @examples
+#' client <- oauth_db_cosmos_client(
+#'   tenant_id = "00000000-0000-0000-0000-000000000001",
+#'   client_id = "example-client-id",
+#'   redirect_uri = "http://localhost:8100"
+#' )
 #' @export
 oauth_db_cosmos_client <- function(
   tenant_id,
@@ -129,19 +135,24 @@ oauth_db_cosmos_client <- function(
 #' Queries are synchronous and collect results in memory. Use `$query_page()`
 #' for larger results. Session tokens are carried between pages of one
 #' operation, never cached across accounts or independent operations.
-#' @examples
-#' \dontrun{
-#' cosmos <- oauth_db_cosmos_api(
-#'   auth$connection, url = "https://example.documents.azure.com",
-#'   database = "reporting", container = "orders"
-#' )
-#' output$rows <- shiny::renderTable({
-#'   cosmos$query(
-#'     "SELECT c.id, c.total FROM c WHERE c.country = @country",
-#'     parameters = list(country = "NL"), partition_key = "NL"
+#' @examplesIf requireNamespace("jsonlite", quietly = TRUE)
+#' shiny::testServer(function(input, output, session) {
+#'   # In an app, use auth from shinyOAuth::oauth_module_server().
+#'   auth <- list(connection = shiny::reactive(NULL))
+#'
+#'   cosmos <- oauth_db_cosmos_api(
+#'     auth$connection, url = "https://example.documents.azure.com",
+#'     database = "reporting", container = "orders"
 #'   )
+#'   output$rows <- shiny::renderTable({
+#'     cosmos$query(
+#'       "SELECT c.id, c.total FROM c WHERE c.country = @country",
+#'       parameters = list(country = "NL"), partition_key = "NL"
+#'     )
+#'   })
+#' }, {
+#'   # Exercise server setup with a signed-out visitor.
 #' })
-#' }
 #' @seealso [oauth_db_cosmos_client()]. `vignette("cosmos", package =
 #'   "shinyOAuthDB")` has registration and role setup.
 #' @export

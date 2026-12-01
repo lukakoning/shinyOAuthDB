@@ -54,6 +54,16 @@ shinyOAuth manages token renewal. If Salesforce omits the token's expiry,
 shinyOAuth warns and uses its configured fallback lifetime. Your app's
 registration and users still need the relevant API and data permissions.
 }
+\examples{
+\dontshow{if (interactive() && nzchar(Sys.getenv("OAUTHDB_CLIENT_ID")) && nzchar(Sys.getenv("OAUTHDB_CLIENT_SECRET"))) withAutoprint(\{ # examplesIf}
+client <- oauth_db_salesforce_client(
+  client_id = Sys.getenv("OAUTHDB_CLIENT_ID"),
+  client_secret = Sys.getenv("OAUTHDB_CLIENT_SECRET"),
+  redirect_uri = "http://localhost:8100",
+  data_cloud = TRUE
+)
+\dontshow{\}) # examplesIf}
+}
 \seealso{
 \code{\link[=oauth_db_salesforce_api]{oauth_db_salesforce_api()}}, \code{\link[=oauth_db_salesforce_data_cloud_api]{oauth_db_salesforce_data_cloud_api()}}.
 \code{vignette("salesforce", package = "shinyOAuthDB")} has registration steps

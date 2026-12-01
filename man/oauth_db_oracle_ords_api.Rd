@@ -79,14 +79,21 @@ account changes. GET and HEAD can refresh and retry once after HTTP 401;
 writes don't retry automatically.
 }
 \examples{
-\dontrun{
-ords <- oauth_db_oracle_ords_api(
-  auth$connection, "https://data.example.org/ords/reporting"
-)
-output$rows <- shiny::renderPrint({
-  ords$select("orders", query = list(limit = 20L))$items
+\dontshow{if (requireNamespace("jsonlite", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+shiny::testServer(function(input, output, session) {
+  # In an app, use auth from shinyOAuth::oauth_module_server().
+  auth <- list(connection = shiny::reactive(NULL))
+
+  ords <- oauth_db_oracle_ords_api(
+    auth$connection, "https://data.example.org/ords/reporting"
+  )
+  output$rows <- shiny::renderPrint({
+    ords$select("orders", query = list(limit = 20L))$items
+  })
+}, {
+  # Exercise server setup with a signed-out visitor.
 })
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=oauth_db_oracle]{oauth_db_oracle()}}, \code{vignette("oracle-ords", package = "shinyOAuthDB")}.

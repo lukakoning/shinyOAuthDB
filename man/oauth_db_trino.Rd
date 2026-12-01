@@ -86,19 +86,26 @@ obtain current credentials and recheck the selected authorization.
 }
 
 \examples{
-\dontrun{
-con <- oauth_db_trino(
-  auth$connection,
-  host = "https://trino.example.org",
-  catalog = "lakehouse",
-  schema = "reporting",
-  user = function() shiny::req(auth$token@userinfo$email)
-)
-output$rows <- shiny::renderTable({
-  connection <- con()
-  DBI::dbGetQuery(connection, "SELECT * FROM Orders LIMIT 20")
+\dontshow{if (requireNamespace("RTrino", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+shiny::testServer(function(input, output, session) {
+  # In an app, use auth from shinyOAuth::oauth_module_server().
+  auth <- list(connection = shiny::reactive(NULL))
+
+  con <- oauth_db_trino(
+    auth$connection,
+    host = "https://trino.example.org",
+    catalog = "lakehouse",
+    schema = "reporting",
+    user = function() shiny::req(auth$token@userinfo$email)
+  )
+  output$rows <- shiny::renderTable({
+    connection <- con()
+    DBI::dbGetQuery(connection, "SELECT * FROM Orders LIMIT 20")
+  })
+}, {
+  # Exercise server setup with a signed-out visitor.
 })
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{vignette("trino", package = "shinyOAuthDB")} has sign-in setup

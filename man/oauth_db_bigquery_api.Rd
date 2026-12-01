@@ -114,17 +114,24 @@ resubmitting SQL.
 }
 
 \examples{
-\dontrun{
-bigquery <- oauth_db_bigquery_api(
-  auth$connection, project = "billing-project", location = "EU"
-)
-output$rows <- shiny::renderTable({
-  bigquery$query(
-    "SELECT * FROM reporting.Orders WHERE country = @country LIMIT 20",
-    parameters = list(country = "NL")
+\dontshow{if (requireNamespace("jsonlite", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+shiny::testServer(function(input, output, session) {
+  # In an app, use auth from shinyOAuth::oauth_module_server().
+  auth <- list(connection = shiny::reactive(NULL))
+
+  bigquery <- oauth_db_bigquery_api(
+    auth$connection, project = "billing-project", location = "EU"
   )
+  output$rows <- shiny::renderTable({
+    bigquery$query(
+      "SELECT * FROM reporting.Orders WHERE country = @country LIMIT 20",
+      parameters = list(country = "NL")
+    )
+  })
+}, {
+  # Exercise server setup with a signed-out visitor.
 })
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=oauth_db_bigquery_client]{oauth_db_bigquery_client()}}.

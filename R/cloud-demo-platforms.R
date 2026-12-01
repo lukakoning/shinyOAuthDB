@@ -230,7 +230,7 @@
 
 .odb_cloud_resume <- function(platform, path) {
   cli::cli_alert_info("Resume this saved draft with:")
-  cli::cli_code(paste0(
+  cli::cli_verbatim(paste0(
     "shinyOAuthDB::oauth_db_cloud_demo(",
     deparse(platform),
     ", path = ",

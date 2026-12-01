@@ -38,21 +38,26 @@
 #' removes after connecting. On Windows, keep R's temporary directory private
 #' to the app's operating-system user. Authentication and TLS options are
 #' managed by the helper.
-#' @examples
-#' \dontrun{
-#' con <- oauth_db_starrocks(auth$connection,
-#'   server = "starrocks.example.org", database = "reporting",
-#'   user = function() {
-#'     reference <- shiny::req(auth$connection())
-#'     identity <- reference$identity(claims = "preferred_username")
-#'     shiny::req(identity$id_token_claims$preferred_username)
-#'   },
-#'   driver = "MySQL ODBC 9.2 Unicode Driver", ssl_ca = "path/to/ca.pem")
-#' output$rows <- shiny::renderTable({
-#'   connection <- con()
-#'   DBI::dbGetQuery(connection, "SELECT CURRENT_USER()")
+#' @examplesIf requireNamespace("odbc", quietly = TRUE)
+#' shiny::testServer(function(input, output, session) {
+#'   # In an app, use auth from shinyOAuth::oauth_module_server().
+#'   auth <- list(connection = shiny::reactive(NULL))
+#'
+#'   con <- oauth_db_starrocks(auth$connection,
+#'     server = "starrocks.example.org", database = "reporting",
+#'     user = function() {
+#'       reference <- shiny::req(auth$connection())
+#'       identity <- reference$identity(claims = "preferred_username")
+#'       shiny::req(identity$id_token_claims$preferred_username)
+#'     },
+#'     driver = "MySQL ODBC 9.2 Unicode Driver", ssl_ca = "path/to/ca.pem")
+#'   output$rows <- shiny::renderTable({
+#'     connection <- con()
+#'     DBI::dbGetQuery(connection, "SELECT CURRENT_USER()")
+#'   })
+#' }, {
+#'   # Exercise server setup with a signed-out visitor.
 #' })
-#' }
 #' @seealso `vignette("starrocks", package = "shinyOAuthDB")`.
 #' @export
 oauth_db_starrocks <- function(

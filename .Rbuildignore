@@ -4,6 +4,9 @@
 ^playground$
 ^tools$
 ^integration$
+^tests/integration$
+^cran-comments\.md$
+^CRAN-SUBMISSION$
 ^inst/python/__pycache__$
 ^\.github$
 ^\.validation$

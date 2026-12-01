@@ -52,14 +52,14 @@ For a third-party provider trusted directly by the project, supply that
 \code{provider} or use \code{shinyOAuth::oauth_client()}.
 }
 \examples{
-\dontrun{
+\dontshow{if (interactive() && nzchar(Sys.getenv("OAUTHDB_SUPABASE_URL")) && nzchar(Sys.getenv("OAUTHDB_CLIENT_ID"))) withAutoprint(\{ # examplesIf}
 client <- oauth_db_supabase_client(
   url = Sys.getenv("OAUTHDB_SUPABASE_URL"),
   client_id = Sys.getenv("OAUTHDB_CLIENT_ID"),
   client_secret = Sys.getenv("OAUTHDB_CLIENT_SECRET"),
   redirect_uri = "http://localhost:8100"
 )
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=oauth_db_supabase_api]{oauth_db_supabase_api()}}.

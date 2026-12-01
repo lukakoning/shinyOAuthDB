@@ -32,20 +32,25 @@
 #' SQL submissions are sent once. Before explicitly retrying a failed
 #' statement, check whether the cluster accepted it. Safe read retries
 #' obtain current credentials and recheck the selected authorization.
-#' @examples
-#' \dontrun{
-#' con <- oauth_db_trino(
-#'   auth$connection,
-#'   host = "https://trino.example.org",
-#'   catalog = "lakehouse",
-#'   schema = "reporting",
-#'   user = function() shiny::req(auth$token@userinfo$email)
-#' )
-#' output$rows <- shiny::renderTable({
-#'   connection <- con()
-#'   DBI::dbGetQuery(connection, "SELECT * FROM Orders LIMIT 20")
+#' @examplesIf requireNamespace("RTrino", quietly = TRUE)
+#' shiny::testServer(function(input, output, session) {
+#'   # In an app, use auth from shinyOAuth::oauth_module_server().
+#'   auth <- list(connection = shiny::reactive(NULL))
+#'
+#'   con <- oauth_db_trino(
+#'     auth$connection,
+#'     host = "https://trino.example.org",
+#'     catalog = "lakehouse",
+#'     schema = "reporting",
+#'     user = function() shiny::req(auth$token@userinfo$email)
+#'   )
+#'   output$rows <- shiny::renderTable({
+#'     connection <- con()
+#'     DBI::dbGetQuery(connection, "SELECT * FROM Orders LIMIT 20")
+#'   })
+#' }, {
+#'   # Exercise server setup with a signed-out visitor.
 #' })
-#' }
 #' @seealso `vignette("trino", package = "shinyOAuthDB")` has sign-in setup
 #'   and a complete app.
 #' @export

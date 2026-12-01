@@ -76,14 +76,19 @@ writes and POST function calls don't retry automatically. HTTPS is
 required, including for self-hosted projects.
 }
 \examples{
-\dontrun{
-supabase <- oauth_db_supabase_api(auth$connection,
-  url = Sys.getenv("OAUTHDB_SUPABASE_URL"),
-  api_key = Sys.getenv("OAUTHDB_SUPABASE_KEY"))
-output$rows <- shiny::renderTable({
-  supabase$select("orders", order = "id.asc", limit = 20L)
+shiny::testServer(function(input, output, session) {
+  # In an app, use auth from shinyOAuth::oauth_module_server().
+  auth <- list(connection = shiny::reactive(NULL))
+
+  supabase <- oauth_db_supabase_api(auth$connection,
+    url = "https://project.example.org",
+    api_key = "sb_publishable_example")
+  output$rows <- shiny::renderTable({
+    supabase$select("orders", order = "id.asc", limit = 20L)
+  })
+}, {
+  # Exercise server setup with a signed-out visitor.
 })
-}
 }
 \seealso{
 \code{\link[=oauth_db_supabase_client]{oauth_db_supabase_client()}}, \code{\link[=oauth_db_postgrest_api]{oauth_db_postgrest_api()}}.

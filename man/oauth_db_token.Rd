@@ -51,15 +51,20 @@ For Fabric and Databricks, \code{\link[=oauth_db_fabric_api]{oauth_db_fabric_api
 packages for you.
 }
 \examples{
-\dontrun{
-bearer <- oauth_db_token(auth$connection, required_scopes = "all-apis")
-output$rows <- shiny::renderPrint({
-  brickster::db_sql_warehouse_list(
-    host = "example.cloud.databricks.com",
-    token = bearer()
-  )
+shiny::testServer(function(input, output, session) {
+  # In an app, use auth from shinyOAuth::oauth_module_server().
+  auth <- list(connection = shiny::reactive(NULL))
+
+  bearer <- oauth_db_token(auth$connection, required_scopes = "all-apis")
+  output$rows <- shiny::renderPrint({
+    brickster::db_sql_warehouse_list(
+      host = "example.cloud.databricks.com",
+      token = bearer()
+    )
+  })
+}, {
+  # Exercise server setup with a signed-out visitor.
 })
-}
 }
 \seealso{
 \code{\link[=oauth_db_fabric_api]{oauth_db_fabric_api()}}, \code{\link[=oauth_db_databricks_api]{oauth_db_databricks_api()}}.

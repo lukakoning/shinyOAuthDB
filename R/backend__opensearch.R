@@ -42,15 +42,20 @@
 #' Use `$request()` for SQL cursors and other JSON APIs; consume or close
 #' cursors before changing accounts.
 #' @examples
-#' \dontrun{
-#' search <- oauth_db_opensearch_api(auth$connection,
-#'   url = "https://search.example.org")
-#' output$results <- shiny::renderPrint({
-#'   search$search("orders", body = list(
-#'     size = 20L, query = list(term = list(country = "NL"))
-#'   ))$hits
+#' shiny::testServer(function(input, output, session) {
+#'   # In an app, use auth from shinyOAuth::oauth_module_server().
+#'   auth <- list(connection = shiny::reactive(NULL))
+#'
+#'   search <- oauth_db_opensearch_api(auth$connection,
+#'     url = "https://search.example.org")
+#'   output$results <- shiny::renderPrint({
+#'     search$search("orders", body = list(
+#'       size = 20L, query = list(term = list(country = "NL"))
+#'     ))$hits
+#'   })
+#' }, {
+#'   # Exercise server setup with a signed-out visitor.
 #' })
-#' }
 #' @seealso `vignette("opensearch", package = "shinyOAuthDB")`.
 #'   [oauth_db_demo()] runs a local OpenSearch and Keycloak example.
 #' @export

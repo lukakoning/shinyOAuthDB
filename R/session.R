@@ -51,21 +51,25 @@
 #'
 #' For functions that accept a token on every request, use [oauth_db_token()]
 #' or the source's API client.
-#' @examples
-#' \dontrun{
-#' # Inside server(); client configured for Azure PostgreSQL:
-#' con <- oauth_db_connect(
-#'   auth$connection,
-#'   connect = DBI::dbConnect,
-#'   drv = RPostgres::Postgres(),
-#'   token_arg = "password",
-#'   target = "postgres",
-#'   host = "example.postgres.database.azure.com",
-#'   dbname = "reporting",
-#'   user = "reporting-readers",
-#'   sslmode = "verify-full"
-#' )
-#' }
+#' @examplesIf requireNamespace("RPostgres", quietly = TRUE)
+#' shiny::testServer(function(input, output, session) {
+#'   # In an app, use auth from shinyOAuth::oauth_module_server().
+#'   auth <- list(connection = shiny::reactive(NULL))
+#'
+#'   con <- oauth_db_connect(
+#'     auth$connection,
+#'     connect = DBI::dbConnect,
+#'     drv = RPostgres::Postgres(),
+#'     token_arg = "password",
+#'     target = "postgres",
+#'     host = "example.postgres.database.azure.com",
+#'     dbname = "reporting",
+#'     user = "reporting-readers",
+#'     sslmode = "verify-full"
+#'   )
+#' }, {
+#'   # Exercise server setup with a signed-out visitor.
+#' })
 #' @seealso [oauth_db_token()]. For saved results and connection lifetime, see
 #'   `vignette("getting-started", package = "shinyOAuthDB")`.
 #' @export
@@ -153,15 +157,20 @@ oauth_db_connect <- function(
 #' [oauth_db_databricks_api()] can supply credentials to their supporting
 #' packages for you.
 #' @examples
-#' \dontrun{
-#' bearer <- oauth_db_token(auth$connection, required_scopes = "all-apis")
-#' output$rows <- shiny::renderPrint({
-#'   brickster::db_sql_warehouse_list(
-#'     host = "example.cloud.databricks.com",
-#'     token = bearer()
-#'   )
+#' shiny::testServer(function(input, output, session) {
+#'   # In an app, use auth from shinyOAuth::oauth_module_server().
+#'   auth <- list(connection = shiny::reactive(NULL))
+#'
+#'   bearer <- oauth_db_token(auth$connection, required_scopes = "all-apis")
+#'   output$rows <- shiny::renderPrint({
+#'     brickster::db_sql_warehouse_list(
+#'       host = "example.cloud.databricks.com",
+#'       token = bearer()
+#'     )
+#'   })
+#' }, {
+#'   # Exercise server setup with a signed-out visitor.
 #' })
-#' }
 #' @seealso [oauth_db_fabric_api()], [oauth_db_databricks_api()].
 #'   See `vignette("getting-started", package = "shinyOAuthDB")` for token lifetime.
 #' @export

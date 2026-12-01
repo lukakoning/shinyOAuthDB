@@ -58,19 +58,24 @@
 #' after connecting. On Windows, keep R's temporary directory private to
 #' the app's operating-system user. For Oracle web APIs, use
 #' [oauth_db_oracle_ords_api()].
-#' @examples
-#' \dontrun{
-#' con <- oauth_db_oracle(
-#'   auth$connection,
-#'   host = "database.example.org",
-#'   service_name = "reporting.example.org",
-#'   driver = "Oracle in instantclient_19_30"
-#' )
-#' output$rows <- shiny::renderTable({
-#'   connection <- con()
-#'   DBI::dbGetQuery(connection, "SELECT USER AS database_user FROM DUAL")
+#' @examplesIf requireNamespace("odbc", quietly = TRUE)
+#' shiny::testServer(function(input, output, session) {
+#'   # In an app, use auth from shinyOAuth::oauth_module_server().
+#'   auth <- list(connection = shiny::reactive(NULL))
+#'
+#'   con <- oauth_db_oracle(
+#'     auth$connection,
+#'     host = "database.example.org",
+#'     service_name = "reporting.example.org",
+#'     driver = "Oracle in instantclient_19_30"
+#'   )
+#'   output$rows <- shiny::renderTable({
+#'     connection <- con()
+#'     DBI::dbGetQuery(connection, "SELECT USER AS database_user FROM DUAL")
+#'   })
+#' }, {
+#'   # Exercise server setup with a signed-out visitor.
 #' })
-#' }
 #' @seealso `vignette("oracle", package = "shinyOAuthDB")`.
 #' @export
 oauth_db_oracle <- function(

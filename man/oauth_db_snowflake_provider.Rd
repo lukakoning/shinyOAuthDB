@@ -23,6 +23,9 @@ integration, \code{\link[=oauth_db_snowflake_client]{oauth_db_snowflake_client()
 This provider uses Snowflake's own OAuth endpoints. An account using
 External OAuth needs the external sign-in provider's configuration.
 }
+\examples{
+provider <- oauth_db_snowflake_provider("organization-account.snowflakecomputing.com")
+}
 \seealso{
 \code{\link[=oauth_db_snowflake_client]{oauth_db_snowflake_client()}}.
 \code{vignette("snowflake", package = "shinyOAuthDB")} has sign-in setup

@@ -46,14 +46,19 @@
 #' while the demo handle is active. All other endpoints require HTTPS.
 #' Stopping the demo removes that exception for existing clients too.
 #' @examples
-#' \dontrun{
-#' postgrest <- oauth_db_postgrest_api(auth$connection,
-#'   url = "https://data.example.org", schema = "reporting")
-#' output$rows <- shiny::renderTable({
-#'   postgrest$select("orders", filters = list(country = "eq.NL"),
-#'     order = "id.asc", limit = 20L)
+#' shiny::testServer(function(input, output, session) {
+#'   # In an app, use auth from shinyOAuth::oauth_module_server().
+#'   auth <- list(connection = shiny::reactive(NULL))
+#'
+#'   postgrest <- oauth_db_postgrest_api(auth$connection,
+#'     url = "https://data.example.org", schema = "reporting")
+#'   output$rows <- shiny::renderTable({
+#'     postgrest$select("orders", filters = list(country = "eq.NL"),
+#'       order = "id.asc", limit = 20L)
+#'   })
+#' }, {
+#'   # Exercise server setup with a signed-out visitor.
 #' })
-#' }
 #' @seealso `vignette("postgrest", package = "shinyOAuthDB")`.
 #' @export
 oauth_db_postgrest_api <- function(

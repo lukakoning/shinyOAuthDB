@@ -76,15 +76,13 @@ such as Oracle Database, supply \code{token_targets}; the Oracle vignette has
 an example.
 }
 \examples{
-\dontrun{
 client <- oauth_db_microsoft_client(
   services = c("fabric", "sql"),
-  tenant_id = Sys.getenv("OAUTHDB_TENANT_ID"),
-  client_id = Sys.getenv("OAUTHDB_CLIENT_ID"),
-  client_secret = Sys.getenv("OAUTHDB_CLIENT_SECRET"),
+  tenant_id = "00000000-0000-0000-0000-000000000001",
+  client_id = "example-client-id",
+  client_secret = "example-client-secret",
   redirect_uri = "http://localhost:8100"
 )
-}
 }
 \seealso{
 \code{vignette("getting-started", package = "shinyOAuthDB")} explains

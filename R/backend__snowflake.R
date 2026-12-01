@@ -26,20 +26,25 @@
 #' Create the helper inside `server()` and call `con()` before each query.
 #' The connection opens on first use and closes when the authorization or
 #' session ends. For names containing ODBC delimiters, use [odbc::quote_value()].
-#' @examples
-#' \dontrun{
-#' con <- oauth_db_snowflake(
-#'   auth$connection,
-#'   server = "organization-account.snowflakecomputing.com",
-#'   role = "REPORTING_READER",
-#'   warehouse = "REPORTING_WH",
-#'   database = "ANALYTICS"
-#' )
-#' output$rows <- shiny::renderTable({
-#'   connection <- con()
-#'   DBI::dbGetQuery(connection, "SELECT CURRENT_USER(), CURRENT_ROLE()")
+#' @examplesIf requireNamespace("odbc", quietly = TRUE)
+#' shiny::testServer(function(input, output, session) {
+#'   # In an app, use auth from shinyOAuth::oauth_module_server().
+#'   auth <- list(connection = shiny::reactive(NULL))
+#'
+#'   con <- oauth_db_snowflake(
+#'     auth$connection,
+#'     server = "organization-account.snowflakecomputing.com",
+#'     role = "REPORTING_READER",
+#'     warehouse = "REPORTING_WH",
+#'     database = "ANALYTICS"
+#'   )
+#'   output$rows <- shiny::renderTable({
+#'     connection <- con()
+#'     DBI::dbGetQuery(connection, "SELECT CURRENT_USER(), CURRENT_ROLE()")
+#'   })
+#' }, {
+#'   # Exercise server setup with a signed-out visitor.
 #' })
-#' }
 #' @seealso [oauth_db_snowflake_client()].
 #'   `vignette("snowflake", package = "shinyOAuthDB")` has sign-in setup
 #'   and a complete app.
@@ -167,15 +172,13 @@ oauth_db_snowflake <- function(
 #' [oauth_db_snowflake()]. If your account uses an external provider such
 #' as Entra or Okta, configure a shinyOAuth client for that provider instead.
 #' @examples
-#' \dontrun{
 #' client <- oauth_db_snowflake_client(
 #'   server = "organization-account.snowflakecomputing.com",
 #'   role = "REPORTING_READER",
-#'   client_id = Sys.getenv("OAUTHDB_CLIENT_ID"),
-#'   client_secret = Sys.getenv("OAUTHDB_CLIENT_SECRET"),
+#'   client_id = "example-client-id",
+#'   client_secret = "example-client-secret",
 #'   redirect_uri = "http://localhost:8100"
 #' )
-#' }
 #' @seealso [oauth_db_snowflake()], [oauth_db_snowflake_provider()].
 #'   `vignette("snowflake", package = "shinyOAuthDB")` has sign-in setup
 #'   and a complete app.
@@ -218,6 +221,8 @@ oauth_db_snowflake_client <- function(
 #' @seealso [oauth_db_snowflake_client()].
 #'   `vignette("snowflake", package = "shinyOAuthDB")` has sign-in setup
 #'   and a complete app.
+#' @examples
+#' provider <- oauth_db_snowflake_provider("organization-account.snowflakecomputing.com")
 #' @export
 oauth_db_snowflake_provider <- function(server, ...) {
   .odb_string(server, "server")

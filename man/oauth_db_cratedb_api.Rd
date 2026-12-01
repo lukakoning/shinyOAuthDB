@@ -88,14 +88,21 @@ or credentials.
 }
 
 \examples{
-\dontrun{
-crate <- oauth_db_cratedb_api(auth$connection,
-  url = "https://crate.example.org:4200/_sql", schema = "doc")
-output$rows <- shiny::renderTable({
-  crate$query("SELECT id, total FROM orders WHERE country = $1 LIMIT 20",
-    parameters = list("NL"))
+\dontshow{if (requireNamespace("jsonlite", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+shiny::testServer(function(input, output, session) {
+  # In an app, use auth from shinyOAuth::oauth_module_server().
+  auth <- list(connection = shiny::reactive(NULL))
+
+  crate <- oauth_db_cratedb_api(auth$connection,
+    url = "https://crate.example.org:4200/_sql", schema = "doc")
+  output$rows <- shiny::renderTable({
+    crate$query("SELECT id, total FROM orders WHERE country = $1 LIMIT 20",
+      parameters = list("NL"))
+  })
+}, {
+  # Exercise server setup with a signed-out visitor.
 })
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{vignette("cratedb", package = "shinyOAuthDB")}.

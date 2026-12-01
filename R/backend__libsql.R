@@ -41,13 +41,18 @@
 #' Blobs use raw vectors in list columns, and columns with mixed types remain
 #' lists. Use `raw = TRUE` for the server's statement metadata and rows.
 #' @examples
-#' \dontrun{
-#' libsql <- oauth_db_libsql_api(auth$connection, "https://sqlite.example.org")
-#' output$rows <- shiny::renderTable({
-#'   libsql$query("SELECT id, total FROM orders WHERE country = :country LIMIT 20",
-#'     parameters = list(country = "NL"))
+#' shiny::testServer(function(input, output, session) {
+#'   # In an app, use auth from shinyOAuth::oauth_module_server().
+#'   auth <- list(connection = shiny::reactive(NULL))
+#'
+#'   libsql <- oauth_db_libsql_api(auth$connection, "https://sqlite.example.org")
+#'   output$rows <- shiny::renderTable({
+#'     libsql$query("SELECT id, total FROM orders WHERE country = :country LIMIT 20",
+#'       parameters = list(country = "NL"))
+#'   })
+#' }, {
+#'   # Exercise server setup with a signed-out visitor.
 #' })
-#' }
 #' @seealso `vignette("libsql", package = "shinyOAuthDB")`.
 #'   [oauth_db_demo()] runs a local libSQL and Keycloak example.
 #' @export

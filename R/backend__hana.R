@@ -37,18 +37,23 @@
 #' Sign-out, account changes or session end close the connection. If it
 #' breaks, the next `con()` reconnects with a current token. The helper
 #' doesn't replay a failed query.
-#' @examples
-#' \dontrun{
-#' con <- oauth_db_hana(
-#'   auth$connection,
-#'   server = "example.hana.prod-eu10.hanacloud.ondemand.com",
-#'   schema = "REPORTING"
-#' )
-#' output$rows <- shiny::renderTable({
-#'   connection <- con()
-#'   DBI::dbGetQuery(connection, "SELECT CURRENT_USER AS DATABASE_USER FROM DUMMY")
+#' @examplesIf requireNamespace("odbc", quietly = TRUE)
+#' shiny::testServer(function(input, output, session) {
+#'   # In an app, use auth from shinyOAuth::oauth_module_server().
+#'   auth <- list(connection = shiny::reactive(NULL))
+#'
+#'   con <- oauth_db_hana(
+#'     auth$connection,
+#'     server = "example.hana.prod-eu10.hanacloud.ondemand.com",
+#'     schema = "REPORTING"
+#'   )
+#'   output$rows <- shiny::renderTable({
+#'     connection <- con()
+#'     DBI::dbGetQuery(connection, "SELECT CURRENT_USER AS DATABASE_USER FROM DUMMY")
+#'   })
+#' }, {
+#'   # Exercise server setup with a signed-out visitor.
 #' })
-#' }
 #' @seealso `vignette("hana", package = "shinyOAuthDB")` for sign-in,
 #'   database configuration and a complete Shiny app.
 #' @export

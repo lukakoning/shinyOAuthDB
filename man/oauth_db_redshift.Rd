@@ -77,18 +77,25 @@ token renewal; a new connection gets a current token.
 }
 
 \examples{
-\dontrun{
-con <- oauth_db_redshift(
-  auth$connection,
-  server = "cluster.example.eu-west-1.redshift.amazonaws.com",
-  database = "reporting",
-  token_type = "EXT_JWT"
-)
-output$rows <- shiny::renderTable({
-  connection <- con()
-  DBI::dbGetQuery(connection, "SELECT current_user")
+\dontshow{if (requireNamespace("odbc", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+shiny::testServer(function(input, output, session) {
+  # In an app, use auth from shinyOAuth::oauth_module_server().
+  auth <- list(connection = shiny::reactive(NULL))
+
+  con <- oauth_db_redshift(
+    auth$connection,
+    server = "cluster.example.eu-west-1.redshift.amazonaws.com",
+    database = "reporting",
+    token_type = "EXT_JWT"
+  )
+  output$rows <- shiny::renderTable({
+    connection <- con()
+    DBI::dbGetQuery(connection, "SELECT current_user")
+  })
+}, {
+  # Exercise server setup with a signed-out visitor.
 })
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=oauth_db_microsoft_client]{oauth_db_microsoft_client()}}.

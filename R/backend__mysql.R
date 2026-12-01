@@ -39,21 +39,26 @@
 #' Sign-out, account changes and session end close the connection.
 #' If a query reports a broken connection, disconnect that native handle and
 #' call `con()` again. Failed queries are never replayed automatically.
-#' @examples
-#' \dontrun{
-#' con <- oauth_db_azure_mysql(
-#'   auth$connection,
-#'   server = "example.mysql.database.azure.com",
-#'   database = "reporting",
-#'   user = "reporting-readers",
-#'   driver = "MariaDB ODBC 3.2 Driver",
-#'   ssl_ca = "path/to/azure-ca.pem"
-#' )
-#' output$rows <- shiny::renderTable({
-#'   connection <- con()
-#'   DBI::dbGetQuery(connection, "SELECT CURRENT_USER() AS database_user")
+#' @examplesIf requireNamespace("odbc", quietly = TRUE)
+#' shiny::testServer(function(input, output, session) {
+#'   # In an app, use auth from shinyOAuth::oauth_module_server().
+#'   auth <- list(connection = shiny::reactive(NULL))
+#'
+#'   con <- oauth_db_azure_mysql(
+#'     auth$connection,
+#'     server = "example.mysql.database.azure.com",
+#'     database = "reporting",
+#'     user = "reporting-readers",
+#'     driver = "MariaDB ODBC 3.2 Driver",
+#'     ssl_ca = "path/to/azure-ca.pem"
+#'   )
+#'   output$rows <- shiny::renderTable({
+#'     connection <- con()
+#'     DBI::dbGetQuery(connection, "SELECT CURRENT_USER() AS database_user")
+#'   })
+#' }, {
+#'   # Exercise server setup with a signed-out visitor.
 #' })
-#' }
 #' @seealso [oauth_db_microsoft_client()].
 #'   `vignette("azure-mysql", package = "shinyOAuthDB")` has sign-in setup
 #'   and a complete app.

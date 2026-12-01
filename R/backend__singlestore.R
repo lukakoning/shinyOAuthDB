@@ -39,19 +39,24 @@
 #' username changes, sign-out, lost permissions and session end close the
 #' connection. Failed queries are not replayed. Finish results and
 #' transactions before obtaining another connection after token renewal.
-#' @examples
-#' \dontrun{
-#' con <- oauth_db_singlestore(
-#'   auth$connection,
-#'   server = "workspace.example.singlestore.com",
-#'   database = "reporting",
-#'   ssl_ca = "path/to/ca.pem"
-#' )
-#' output$rows <- shiny::renderTable({
-#'   connection <- con()
-#'   DBI::dbGetQuery(connection, "SELECT CURRENT_USER() AS database_user")
+#' @examplesIf requireNamespace("odbc", quietly = TRUE)
+#' shiny::testServer(function(input, output, session) {
+#'   # In an app, use auth from shinyOAuth::oauth_module_server().
+#'   auth <- list(connection = shiny::reactive(NULL))
+#'
+#'   con <- oauth_db_singlestore(
+#'     auth$connection,
+#'     server = "workspace.example.singlestore.com",
+#'     database = "reporting",
+#'     ssl_ca = "path/to/ca.pem"
+#'   )
+#'   output$rows <- shiny::renderTable({
+#'     connection <- con()
+#'     DBI::dbGetQuery(connection, "SELECT CURRENT_USER() AS database_user")
+#'   })
+#' }, {
+#'   # Exercise server setup with a signed-out visitor.
 #' })
-#' }
 #' @seealso `vignette("singlestore", package = "shinyOAuthDB")` for database
 #'   setup, sign-in configuration and a complete Shiny app.
 #' @export

@@ -36,15 +36,20 @@
 #' Requests use a current token and discard results after sign-out or
 #' account changes. GET and HEAD can refresh and retry once after HTTP 401;
 #' writes don't retry automatically.
-#' @examples
-#' \dontrun{
-#' ords <- oauth_db_oracle_ords_api(
-#'   auth$connection, "https://data.example.org/ords/reporting"
-#' )
-#' output$rows <- shiny::renderPrint({
-#'   ords$select("orders", query = list(limit = 20L))$items
+#' @examplesIf requireNamespace("jsonlite", quietly = TRUE)
+#' shiny::testServer(function(input, output, session) {
+#'   # In an app, use auth from shinyOAuth::oauth_module_server().
+#'   auth <- list(connection = shiny::reactive(NULL))
+#'
+#'   ords <- oauth_db_oracle_ords_api(
+#'     auth$connection, "https://data.example.org/ords/reporting"
+#'   )
+#'   output$rows <- shiny::renderPrint({
+#'     ords$select("orders", query = list(limit = 20L))$items
+#'   })
+#' }, {
+#'   # Exercise server setup with a signed-out visitor.
 #' })
-#' }
 #' @seealso [oauth_db_oracle()], `vignette("oracle-ords", package = "shinyOAuthDB")`.
 #' @export
 oauth_db_oracle_ords_api <- function(

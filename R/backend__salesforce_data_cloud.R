@@ -39,14 +39,19 @@
 #' doesn't retry automatically, so check Salesforce after a submission
 #' failure before running the query again.
 #' @examples
-#' \dontrun{
-#' cloud <- oauth_db_salesforce_data_cloud_api(
-#'   auth$connection, "https://example.my.salesforce.com"
-#' )
-#' output$rows <- shiny::renderTable({
-#'   cloud$query("SELECT ssot__Id__c FROM ssot__Individual__dlm LIMIT 20")
+#' shiny::testServer(function(input, output, session) {
+#'   # In an app, use auth from shinyOAuth::oauth_module_server().
+#'   auth <- list(connection = shiny::reactive(NULL))
+#'
+#'   cloud <- oauth_db_salesforce_data_cloud_api(
+#'     auth$connection, "https://example.my.salesforce.com"
+#'   )
+#'   output$rows <- shiny::renderTable({
+#'     cloud$query("SELECT ssot__Id__c FROM ssot__Individual__dlm LIMIT 20")
+#'   })
+#' }, {
+#'   # Exercise server setup with a signed-out visitor.
 #' })
-#' }
 #' @seealso [oauth_db_salesforce_client()], [oauth_db_salesforce_api()].
 #'   `vignette("salesforce", package = "shinyOAuthDB")`.
 #' @export

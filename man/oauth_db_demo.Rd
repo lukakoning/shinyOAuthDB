@@ -122,27 +122,18 @@ use HTTPS; the handle's \code{ca_bundle} supplies their local certificate.
 }
 
 \examples{
-\dontrun{
-oauth_db_demo()
-oauth_db_demo("postgrest")
-oauth_db_demo("trino")
-oauth_db_demo("starrocks")
-oauth_db_demo("duckdb")
-oauth_db_demo("libsql")
-oauth_db_demo("cratedb")
-oauth_db_demo("opensearch")
-oauth_db_demo(action = "stop")
-path <- oauth_db_demo(action = "files")
-# Edit a local R app backed by PostgreSQL and PostgREST in Docker:
-path <- oauth_db_demo("postgrest", app = "local", action = "files")
-file.edit(file.path(path, "local-app", "postgrest", "app.R"))
-oauth_db_demo("postgrest", app = "local", path = path)
-# Run your own app against PostgreSQL through PostgREST:
-demo <- oauth_db_demo("postgrest", action = "services")
-demo$provider
-demo$url
-demo$stop()
+# Copy the example app to a temporary directory.
+path <- oauth_db_demo(
+  "postgrest", action = "files", app = "local",
+  path = tempfile("postgrest-demo-")
+)
+file.exists(file.path(path, "local-app", "postgrest", "app.R"))
+
+# With Docker running, start the demo with:
+if (interactive() && nzchar(Sys.which("docker"))) {
+  oauth_db_demo("postgrest", app = "local", path = path)
 }
+unlink(path, recursive = TRUE)
 }
 \seealso{
 \code{\link[=oauth_db_postgres]{oauth_db_postgres()}}, \code{\link[=oauth_db_postgrest_api]{oauth_db_postgrest_api()}},

@@ -79,20 +79,27 @@ service needs them.
 }
 
 \examples{
-\dontrun{
-# Microsoft client configured with services = c("fabric", "onelake"):
-fabric <- oauth_db_fabric_api(auth$connection)
-lakehouse <- shiny::reactive({
-  fabric$call(
-    fabricQueryR::fabric_item,
-    workspace = "workspace-guid",
-    item = "lakehouse-guid"
-  )
+\dontshow{if (requireNamespace("fabricQueryR", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+shiny::testServer(function(input, output, session) {
+  # In an app, use auth from shinyOAuth::oauth_module_server().
+  auth <- list(connection = shiny::reactive(NULL))
+
+  # Microsoft client configured with services = c("fabric", "onelake"):
+  fabric <- oauth_db_fabric_api(auth$connection)
+  lakehouse <- shiny::reactive({
+    fabric$call(
+      fabricQueryR::fabric_item,
+      workspace = "workspace-guid",
+      item = "lakehouse-guid"
+    )
+  })
+  output$rows <- shiny::renderTable({
+    lakehouse()$read_table("Orders", limit = 100L)
+  })
+}, {
+  # Exercise server setup with a signed-out visitor.
 })
-output$rows <- shiny::renderTable({
-  lakehouse()$read_table("Orders", limit = 100L)
-})
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=oauth_db_microsoft_client]{oauth_db_microsoft_client()}}, \code{\link[=oauth_db_fabric_sql]{oauth_db_fabric_sql()}}.

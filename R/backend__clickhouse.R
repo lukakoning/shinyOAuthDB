@@ -51,14 +51,19 @@
 #' `raw = TRUE` for the parsed server response, including metadata and
 #' statistics, with JSON arrays represented as R lists.
 #' @examples
-#' \dontrun{
-#' clickhouse <- oauth_db_clickhouse_api(auth$connection,
-#'   url = "https://example.clickhouse.cloud:8443", database = "reporting")
-#' output$rows <- shiny::renderTable({
-#'   clickhouse$query("SELECT id, total FROM orders WHERE country = {country:String} LIMIT 20",
-#'     parameters = list(country = "NL"))
+#' shiny::testServer(function(input, output, session) {
+#'   # In an app, use auth from shinyOAuth::oauth_module_server().
+#'   auth <- list(connection = shiny::reactive(NULL))
+#'
+#'   clickhouse <- oauth_db_clickhouse_api(auth$connection,
+#'     url = "https://example.clickhouse.cloud:8443", database = "reporting")
+#'   output$rows <- shiny::renderTable({
+#'     clickhouse$query("SELECT id, total FROM orders WHERE country = {country:String} LIMIT 20",
+#'       parameters = list(country = "NL"))
+#'   })
+#' }, {
+#'   # Exercise server setup with a signed-out visitor.
 #' })
-#' }
 #' @seealso `vignette("clickhouse", package = "shinyOAuthDB")`.
 #' @export
 oauth_db_clickhouse_api <- function(

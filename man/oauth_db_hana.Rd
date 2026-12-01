@@ -86,17 +86,24 @@ breaks, the next \code{con()} reconnects with a current token. The helper
 doesn't replay a failed query.
 }
 \examples{
-\dontrun{
-con <- oauth_db_hana(
-  auth$connection,
-  server = "example.hana.prod-eu10.hanacloud.ondemand.com",
-  schema = "REPORTING"
-)
-output$rows <- shiny::renderTable({
-  connection <- con()
-  DBI::dbGetQuery(connection, "SELECT CURRENT_USER AS DATABASE_USER FROM DUMMY")
+\dontshow{if (requireNamespace("odbc", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+shiny::testServer(function(input, output, session) {
+  # In an app, use auth from shinyOAuth::oauth_module_server().
+  auth <- list(connection = shiny::reactive(NULL))
+
+  con <- oauth_db_hana(
+    auth$connection,
+    server = "example.hana.prod-eu10.hanacloud.ondemand.com",
+    schema = "REPORTING"
+  )
+  output$rows <- shiny::renderTable({
+    connection <- con()
+    DBI::dbGetQuery(connection, "SELECT CURRENT_USER AS DATABASE_USER FROM DUMMY")
+  })
+}, {
+  # Exercise server setup with a signed-out visitor.
 })
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{vignette("hana", package = "shinyOAuthDB")} for sign-in,

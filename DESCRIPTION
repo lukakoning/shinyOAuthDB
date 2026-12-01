@@ -1,42 +1,18 @@
 Package: shinyOAuthDB
-Title: Use Database OAuth Access in Shiny Apps
-Version: 0.0.0.9000
+Title: Query Databases with OAuth in 'Shiny' Apps
+Version: 0.1.0
 Authors@R: person("Luka", "Koning", email = "koningluka@gmail.com", role = c("aut", "cre", "cph"))
-Description: Query databases and data platforms in Shiny using each visitor's
-    own OAuth authorization. Provides 'DBI' connections for SQL queries and
-    supplies user credentials to 'fabricQueryR' and 'brickster' functions.
-    Connects to CockroachDB through 'RPostgres' using visitor JWT access tokens.
-    Queries SAP HANA and HANA Cloud through SAP HANA ODBC with each visitor's
-    JWT access token.
-    Queries SingleStore and SingleStore Helios through SingleStore ODBC
-    using each visitor's JWT access token.
-    Uses 'shinyOAuth' for sign-in and token renewal, and manages connections
-    within each Shiny session. Supports Oracle Database OAuth access through
-    Oracle ODBC and protected Oracle REST Data Services resources over HTTPS.
-    Supports Azure SQL, Azure Database for MySQL, Microsoft Fabric,
-    BigQuery, Athena, Redshift, Databricks, Snowflake, Trino, Dremio, and PostgreSQL, including self-hosted
-    PostgreSQL with native OAuth and Azure PostgreSQL. Supports Google Cloud
-    SQL for PostgreSQL with per-user IAM access tokens. Reads PostgreSQL tables
-    and calls exposed database functions through PostgREST and Supabase's
-    Data API with visitor access tokens and project publishable keys. Supports StarRocks
-    JWT authentication through MySQL Connector/ODBC, and ClickHouse queries
-    through JWT-enabled HTTPS endpoints. Connects to remote DuckDB servers
-    through the Quack protocol with OAuth access tokens. Queries remote
-    libSQL and compatible Turso endpoints using each visitor's access token.
-    Queries CrateDB's HTTPS SQL interface with per-user JWT access tokens.
-    Queries MongoDB through the official 'PyMongo' driver and 'reticulate',
-    using each visitor's workforce OIDC access token.
-    Queries Neo4j's HTTPS Query API with each visitor's access token and
-    database roles, returning Cypher results and graph values.
-    Reads Azure Cosmos DB for NoSQL through HTTPS with per-visitor Microsoft
-    Entra access tokens, parameterized queries and partition-aware reads.
-    Searches Elasticsearch using visitor JWT access tokens, with SQL and
-    ES|QL queries and optional JWT realm client authentication.
-    Searches OpenSearch
-    indexes and runs its SQL plugin queries using each visitor's bearer token.
-    Queries Salesforce CRM with SOQL and Data Cloud with SQL through the
-    Query Connect API using each visitor's Salesforce authorization.
+Description: Query databases and data platforms from 'Shiny' apps with each
+    visitor's own OAuth authorization, so the data source applies its existing
+    permissions to the app's requests. Uses 'shinyOAuth' to sign in and renew
+    access tokens and manages connections within each 'Shiny' session.
+    Provides 'DBI' connections for SQL databases such as 'PostgreSQL',
+    'SQL Server', and 'Snowflake', and API clients for services such as
+    'BigQuery', 'PostgREST', and 'Salesforce'. Supplies user credentials to
+    'fabricQueryR' and 'brickster' and can run queries in background workers
+    through 'mirai'.
 License: MIT + file LICENSE
+Copyright: See the file COPYRIGHTS for third-party code.
 URL: https://lukakoning.github.io/shinyOAuthDB/, https://github.com/lukakoning/shinyOAuthDB
 BugReports: https://github.com/lukakoning/shinyOAuthDB/issues
 Encoding: UTF-8
@@ -84,8 +60,10 @@ Suggests:
 VignetteBuilder: knitr
 Config/testthat/edition: 3
 Roxygen: list(markdown = TRUE)
-Config/roxygen2/version: 8.1.0
+Config/roxygen2/version: 8.1.1
 NeedsCompilation: yes
 SystemRequirements: Optional native PostgreSQL OAuth: Linux, shared libpq 18
     and development headers, pkg-config. Azure PostgreSQL, CockroachDB and
-    Google Cloud SQL PostgreSQL: libpq 16 or later
+    Google Cloud SQL PostgreSQL: libpq 16 or later. ODBC connections: an
+    ODBC driver for the data source. Dremio: ADBC Flight SQL driver.
+    MongoDB: Python and PyMongo. Local demos: Docker and Docker Compose.

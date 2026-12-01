@@ -84,20 +84,26 @@ For functions that accept a token on every request, use \code{\link[=oauth_db_to
 or the source's API client.
 }
 \examples{
-\dontrun{
-# Inside server(); client configured for Azure PostgreSQL:
-con <- oauth_db_connect(
-  auth$connection,
-  connect = DBI::dbConnect,
-  drv = RPostgres::Postgres(),
-  token_arg = "password",
-  target = "postgres",
-  host = "example.postgres.database.azure.com",
-  dbname = "reporting",
-  user = "reporting-readers",
-  sslmode = "verify-full"
-)
-}
+\dontshow{if (requireNamespace("RPostgres", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+shiny::testServer(function(input, output, session) {
+  # In an app, use auth from shinyOAuth::oauth_module_server().
+  auth <- list(connection = shiny::reactive(NULL))
+
+  con <- oauth_db_connect(
+    auth$connection,
+    connect = DBI::dbConnect,
+    drv = RPostgres::Postgres(),
+    token_arg = "password",
+    target = "postgres",
+    host = "example.postgres.database.azure.com",
+    dbname = "reporting",
+    user = "reporting-readers",
+    sslmode = "verify-full"
+  )
+}, {
+  # Exercise server setup with a signed-out visitor.
+})
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=oauth_db_token]{oauth_db_token()}}. For saved results and connection lifetime, see

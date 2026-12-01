@@ -42,13 +42,11 @@ shared by the app, while each visitor's sign-in stays in their own session.
 Users need access to the query project and datasets.
 }
 \examples{
-\dontrun{
 client <- oauth_db_bigquery_client(
-  client_id = Sys.getenv("OAUTHDB_CLIENT_ID"),
-  client_secret = Sys.getenv("OAUTHDB_CLIENT_SECRET"),
+  client_id = "example-client-id",
+  client_secret = "example-client-secret",
   redirect_uri = "http://localhost:8100"
 )
-}
 }
 \seealso{
 \code{\link[=oauth_db_bigquery_api]{oauth_db_bigquery_api()}}.

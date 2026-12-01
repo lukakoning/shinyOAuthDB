@@ -92,13 +92,20 @@ A failed query is not replayed. Reopening loses SQL session state; a
 submitted query may continue after the local connection closes.
 }
 \examples{
-\dontrun{
-con <- oauth_db_dremio(auth$connection, host = "dremio.example.org")
-output$rows <- shiny::renderTable({
-  connection <- con()
-  DBI::dbGetQuery(connection, "SELECT CURRENT_USER AS database_user")
+\dontshow{if (requireNamespace("adbi", quietly = TRUE) && requireNamespace("adbcdrivermanager", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+shiny::testServer(function(input, output, session) {
+  # In an app, use auth from shinyOAuth::oauth_module_server().
+  auth <- list(connection = shiny::reactive(NULL))
+
+  con <- oauth_db_dremio(auth$connection, host = "dremio.example.org")
+  output$rows <- shiny::renderTable({
+    connection <- con()
+    DBI::dbGetQuery(connection, "SELECT CURRENT_USER AS database_user")
+  })
+}, {
+  # Exercise server setup with a signed-out visitor.
 })
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{vignette("dremio", package = "shinyOAuthDB")} for driver

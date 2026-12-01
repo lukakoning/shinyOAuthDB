@@ -88,20 +88,27 @@ If a query reports a broken connection, disconnect that native handle and
 call \code{con()} again. Failed queries are never replayed automatically.
 }
 \examples{
-\dontrun{
-con <- oauth_db_azure_mysql(
-  auth$connection,
-  server = "example.mysql.database.azure.com",
-  database = "reporting",
-  user = "reporting-readers",
-  driver = "MariaDB ODBC 3.2 Driver",
-  ssl_ca = "path/to/azure-ca.pem"
-)
-output$rows <- shiny::renderTable({
-  connection <- con()
-  DBI::dbGetQuery(connection, "SELECT CURRENT_USER() AS database_user")
+\dontshow{if (requireNamespace("odbc", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+shiny::testServer(function(input, output, session) {
+  # In an app, use auth from shinyOAuth::oauth_module_server().
+  auth <- list(connection = shiny::reactive(NULL))
+
+  con <- oauth_db_azure_mysql(
+    auth$connection,
+    server = "example.mysql.database.azure.com",
+    database = "reporting",
+    user = "reporting-readers",
+    driver = "MariaDB ODBC 3.2 Driver",
+    ssl_ca = "path/to/azure-ca.pem"
+  )
+  output$rows <- shiny::renderTable({
+    connection <- con()
+    DBI::dbGetQuery(connection, "SELECT CURRENT_USER() AS database_user")
+  })
+}, {
+  # Exercise server setup with a signed-out visitor.
 })
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=oauth_db_microsoft_client]{oauth_db_microsoft_client()}}.

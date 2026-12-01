@@ -31,18 +31,22 @@
 #' Token renewal replaces the connection and ends any transaction on it.
 #' Keep transactions within one operation. Sign-out, account changes or
 #' session end close the connection. The helper doesn't replay failed SQL.
-#' @examples
-#' \dontrun{
-#' # Inside server(), using a client for the Quack server's issuer and audience:
-#' con <- oauth_db_duckdb(
-#'   auth$connection, host = "duckdb.example.org", port = 443,
-#'   required_scopes = "quack:read"
-#' )
-#' output$rows <- shiny::renderTable({
-#'   connection <- con()
-#'   DBI::dbGetQuery(connection, "SELECT * FROM orders LIMIT 20")
+#' @examplesIf requireNamespace("duckdb", quietly = TRUE)
+#' shiny::testServer(function(input, output, session) {
+#'   # In an app, use auth from shinyOAuth::oauth_module_server().
+#'   auth <- list(connection = shiny::reactive(NULL))
+#'
+#'   con <- oauth_db_duckdb(
+#'     auth$connection, host = "duckdb.example.org", port = 443,
+#'     required_scopes = "quack:read"
+#'   )
+#'   output$rows <- shiny::renderTable({
+#'     connection <- con()
+#'     DBI::dbGetQuery(connection, "SELECT * FROM orders LIMIT 20")
+#'   })
+#' }, {
+#'   # Exercise server setup with a signed-out visitor.
 #' })
-#' }
 #' @seealso `vignette("duckdb", package = "shinyOAuthDB")` has server
 #'   requirements, sign-in setup and a complete app.
 #'   [oauth_db_demo()] runs a local Quack and Keycloak example.

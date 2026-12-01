@@ -28,7 +28,6 @@ jobs:
           extra-packages: |
             any::pkgdown
             local::.
-            github::lukakoning/shinyOAuth@9eb34e7d38f9393d995a9a8437a1bc546c849a78
           needs: website
       - name: Build site
         # docs/ contains maintained guides, so use the configured _site directory.

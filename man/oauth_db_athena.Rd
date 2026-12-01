@@ -96,18 +96,25 @@ A failed query isn't replayed by this helper. Closing an ODBC connection
 doesn't guarantee cancellation of an already submitted Athena query.
 }
 \examples{
-\dontrun{
-con <- oauth_db_athena(
-  auth$connection,
-  workgroup_arn = "arn:aws:athena:eu-west-1:123456789012:workgroup/reporting",
-  application_role_arn = "arn:aws:iam::123456789012:role/AthenaApplication",
-  s3_output_location = "s3://query-results/reporting/"
-)
-output$rows <- shiny::renderTable({
-  connection <- con()
-  DBI::dbGetQuery(connection, "SELECT * FROM sales LIMIT 20")
+\dontshow{if (requireNamespace("odbc", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+shiny::testServer(function(input, output, session) {
+  # In an app, use auth from shinyOAuth::oauth_module_server().
+  auth <- list(connection = shiny::reactive(NULL))
+
+  con <- oauth_db_athena(
+    auth$connection,
+    workgroup_arn = "arn:aws:athena:eu-west-1:123456789012:workgroup/reporting",
+    application_role_arn = "arn:aws:iam::123456789012:role/AthenaApplication",
+    s3_output_location = "s3://query-results/reporting/"
+  )
+  output$rows <- shiny::renderTable({
+    connection <- con()
+    DBI::dbGetQuery(connection, "SELECT * FROM sales LIMIT 20")
+  })
+}, {
+  # Exercise server setup with a signed-out visitor.
 })
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=oauth_db_connect]{oauth_db_connect()}}.

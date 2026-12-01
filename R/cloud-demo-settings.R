@@ -160,6 +160,6 @@
 .odb_cloud_files_message <- function(platform, path) {
   cli::cli_alert_success("Editable demo saved at {.path {path}}.", wrap = TRUE)
   cli::cli_text("Open the app code with:")
-  cli::cli_code(paste0("file.edit(", deparse(file.path(path, "app.R")), ")"))
+  cli::cli_verbatim(paste0("file.edit(", deparse(file.path(path, "app.R")), ")"))
   .odb_cloud_resume(platform, path)
 }

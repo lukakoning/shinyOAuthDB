@@ -26,19 +26,23 @@
 #' Shiny session ends. See [oauth_db_connect()] for shared session behavior.
 #'
 #' For connection names containing ODBC delimiters, use [odbc::quote_value()].
-#' @examples
-#' \dontrun{
-#' # Inside server():
-#' con <- oauth_db_azure_sql(
-#'   auth$connection,
-#'   server = "example.database.windows.net",
-#'   database = "Reporting"
-#' )
-#' output$rows <- shiny::renderTable({
-#'   connection <- con()
-#'   DBI::dbGetQuery(connection, "SELECT TOP (20) name FROM sys.tables")
+#' @examplesIf requireNamespace("odbc", quietly = TRUE)
+#' shiny::testServer(function(input, output, session) {
+#'   # In an app, use auth from shinyOAuth::oauth_module_server().
+#'   auth <- list(connection = shiny::reactive(NULL))
+#'
+#'   con <- oauth_db_azure_sql(
+#'     auth$connection,
+#'     server = "example.database.windows.net",
+#'     database = "Reporting"
+#'   )
+#'   output$rows <- shiny::renderTable({
+#'     connection <- con()
+#'     DBI::dbGetQuery(connection, "SELECT TOP (20) name FROM sys.tables")
+#'   })
+#' }, {
+#'   # Exercise server setup with a signed-out visitor.
 #' })
-#' }
 #' @seealso [oauth_db_microsoft_client()], [oauth_db_sql_server()].
 #'   `vignette("azure-sql", package = "shinyOAuthDB")` has sign-in setup
 #'   and a complete app.
@@ -136,6 +140,16 @@ oauth_db_azure_sql <- function(
 #' @seealso [oauth_db_azure_sql()], [oauth_db_microsoft_client()].
 #'   `vignette("azure-sql", package = "shinyOAuthDB")` has sign-in setup
 #'   and a complete app.
+#' @examplesIf requireNamespace("odbc", quietly = TRUE)
+#' shiny::testServer(function(input, output, session) {
+#'   authorization <- shiny::reactive(NULL)
+#'   con <- oauth_db_sql_server(
+#'     authorization,
+#'     server = "sql.example.org",
+#'     database = "Reporting"
+#'   )
+#'   output$rows <- shiny::renderTable(DBI::dbGetQuery(con(), "SELECT 1"))
+#' }, {})
 #' @export
 oauth_db_sql_server <- oauth_db_azure_sql
 

@@ -74,17 +74,24 @@ the current connection through \code{con()} for every operation.
 }
 
 \examples{
-\dontrun{
-con <- oauth_db_databricks(
-  auth$connection,
-  host = "example.cloud.databricks.com",
-  warehouse_id = "warehouse-id"
-)
-output$rows <- shiny::renderTable({
-  connection <- con()
-  DBI::dbGetQuery(connection, "SELECT current_user()")
+\dontshow{if (requireNamespace("brickster", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+shiny::testServer(function(input, output, session) {
+  # In an app, use auth from shinyOAuth::oauth_module_server().
+  auth <- list(connection = shiny::reactive(NULL))
+
+  con <- oauth_db_databricks(
+    auth$connection,
+    host = "example.cloud.databricks.com",
+    warehouse_id = "warehouse-id"
+  )
+  output$rows <- shiny::renderTable({
+    connection <- con()
+    DBI::dbGetQuery(connection, "SELECT current_user()")
+  })
+}, {
+  # Exercise server setup with a signed-out visitor.
 })
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=oauth_db_databricks_client]{oauth_db_databricks_client()}}, \code{\link[=oauth_db_databricks_api]{oauth_db_databricks_api()}}.

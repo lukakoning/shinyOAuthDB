@@ -57,18 +57,23 @@
 #' submitted BigQuery job. Each request uses a current token. HTTP 401 can
 #' trigger one refresh attempt; other errors stop the operation without
 #' resubmitting SQL.
-#' @examples
-#' \dontrun{
-#' bigquery <- oauth_db_bigquery_api(
-#'   auth$connection, project = "billing-project", location = "EU"
-#' )
-#' output$rows <- shiny::renderTable({
-#'   bigquery$query(
-#'     "SELECT * FROM reporting.Orders WHERE country = @country LIMIT 20",
-#'     parameters = list(country = "NL")
+#' @examplesIf requireNamespace("jsonlite", quietly = TRUE)
+#' shiny::testServer(function(input, output, session) {
+#'   # In an app, use auth from shinyOAuth::oauth_module_server().
+#'   auth <- list(connection = shiny::reactive(NULL))
+#'
+#'   bigquery <- oauth_db_bigquery_api(
+#'     auth$connection, project = "billing-project", location = "EU"
 #'   )
+#'   output$rows <- shiny::renderTable({
+#'     bigquery$query(
+#'       "SELECT * FROM reporting.Orders WHERE country = @country LIMIT 20",
+#'       parameters = list(country = "NL")
+#'     )
+#'   })
+#' }, {
+#'   # Exercise server setup with a signed-out visitor.
 #' })
-#' }
 #' @seealso [oauth_db_bigquery_client()].
 #'   `vignette("bigquery", package = "shinyOAuthDB")` has sign-in setup
 #'   and a complete app.
@@ -140,13 +145,11 @@ oauth_db_bigquery_api <- function(
 #' shared by the app, while each visitor's sign-in stays in their own session.
 #' Users need access to the query project and datasets.
 #' @examples
-#' \dontrun{
 #' client <- oauth_db_bigquery_client(
-#'   client_id = Sys.getenv("OAUTHDB_CLIENT_ID"),
-#'   client_secret = Sys.getenv("OAUTHDB_CLIENT_SECRET"),
+#'   client_id = "example-client-id",
+#'   client_secret = "example-client-secret",
 #'   redirect_uri = "http://localhost:8100"
 #' )
-#' }
 #' @seealso [oauth_db_bigquery_api()].
 #'   `vignette("bigquery", package = "shinyOAuthDB")` has sign-in setup
 #'   and a complete app.

@@ -52,18 +52,25 @@ the callback needs them. Keep the callback in the Shiny session that
 created it.
 }
 \examples{
-\dontrun{
-# Microsoft client configured with services = "kql":
-callback <- oauth_db_fabric(auth$connection, service = "kql")
-output$rows <- shiny::renderTable({
-  fabricQueryR::fabric_kql_query(
-    cluster = "https://example.kusto.fabric.microsoft.com",
-    database = "Events",
-    query = "Events | take 20",
-    token = callback()
-  )
+\dontshow{if (requireNamespace("fabricQueryR", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+shiny::testServer(function(input, output, session) {
+  # In an app, use auth from shinyOAuth::oauth_module_server().
+  auth <- list(connection = shiny::reactive(NULL))
+
+  # Microsoft client configured with services = "kql":
+  callback <- oauth_db_fabric(auth$connection, service = "kql")
+  output$rows <- shiny::renderTable({
+    fabricQueryR::fabric_kql_query(
+      cluster = "https://example.kusto.fabric.microsoft.com",
+      database = "Events",
+      query = "Events | take 20",
+      token = callback()
+    )
+  })
+}, {
+  # Exercise server setup with a signed-out visitor.
 })
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=oauth_db_fabric_api]{oauth_db_fabric_api()}}.

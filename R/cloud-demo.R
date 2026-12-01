@@ -82,14 +82,13 @@
 #' provide this registration path. After sign-in, select a warehouse or
 #' supply its ID manually. See the Databricks vignette for setup.
 #' @examples
-#' \dontrun{
-#' oauth_db_cloud_demo("databricks")
-#' oauth_db_cloud_demo("fabric")
-#' oauth_db_cloud_demo("bigquery", action = "files", path = "my-bigquery-demo")
-#' path <- oauth_db_cloud_demo("databricks", action = "files", prompt = FALSE)
-#' file.edit(file.path(path, "app.R"))
-#' oauth_db_cloud_demo("databricks", path = path)
-#' }
+#' # Prepare an editable app in a temporary directory.
+#' path <- oauth_db_cloud_demo(
+#'   "databricks", action = "files",
+#'   path = tempfile("databricks-demo-"), prompt = FALSE
+#' )
+#' file.exists(file.path(path, "app.R"))
+#' unlink(path, recursive = TRUE)
 #' @seealso [oauth_db_demo()], [oauth_db_databricks_client()],
 #'   [oauth_db_databricks()], [oauth_db_databricks_api()].
 #' @export

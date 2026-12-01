@@ -62,6 +62,13 @@ user token for this resource before deploying. Sign-in configuration and
 Cosmos DB data-plane role assignments are separate requirements.
 The preset doesn't use Azure CLI, managed identity or account keys.
 }
+\examples{
+client <- oauth_db_cosmos_client(
+  tenant_id = "00000000-0000-0000-0000-000000000001",
+  client_id = "example-client-id",
+  redirect_uri = "http://localhost:8100"
+)
+}
 \seealso{
 \code{\link[=oauth_db_cosmos_api]{oauth_db_cosmos_api()}}. \code{vignette("cosmos", package = "shinyOAuthDB")} has setup steps and a complete app.
 }

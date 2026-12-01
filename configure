@@ -15,7 +15,7 @@ if test "$mode" != disabled && test "$(uname -s)" = Linux && command -v pkg-conf
       cppflags=$(pkg-config --cflags libpq)
       libs=$(pkg-config --libs libpq)
       printf '%s\n' "PKG_CPPFLAGS = -DSHINYOAUTHDB_LIBPQ18 $cppflags" \
-        'PKG_CFLAGS = -std=c99 -Wall -Wextra -pthread' \
+        'PKG_CFLAGS = -pthread' \
         "PKG_LIBS = $libs -ldl -pthread" > src/Makevars
       enabled=yes
       ;;

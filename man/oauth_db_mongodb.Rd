@@ -110,14 +110,21 @@ the same supplied token. A failed or timed-out operation can still have
 effects on the server, including aggregation pipelines that write data.
 }
 \examples{
-\dontrun{
-mongo <- oauth_db_mongodb(auth$connection,
-  url = "mongodb://mongo.example.org:27017", db = "reporting",
-  issuer = "https://login.example.org/realms/reporting")
-output$rows <- shiny::renderTable({
-  mongo$find("orders", filter = '{"country":"NL"}', limit = 20)
+\dontshow{if (requireNamespace("jsonlite", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+shiny::testServer(function(input, output, session) {
+  # In an app, use auth from shinyOAuth::oauth_module_server().
+  auth <- list(connection = shiny::reactive(NULL))
+
+  mongo <- oauth_db_mongodb(auth$connection,
+    url = "mongodb://mongo.example.org:27017", db = "reporting",
+    issuer = "https://login.example.org/realms/reporting")
+  output$rows <- shiny::renderTable({
+    mongo$find("orders", filter = '{"country":"NL"}', limit = 20)
+  })
+}, {
+  # Exercise server setup with a signed-out visitor.
 })
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{vignette("mongodb", package = "shinyOAuthDB")}.

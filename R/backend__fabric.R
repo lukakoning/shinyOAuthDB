@@ -33,18 +33,23 @@
 #' DBI reads use the driver's type conversions. For fabricQueryR's exact
 #' numeric conversion, call `fabricQueryR::fabric_sql_query()` through
 #' [oauth_db_fabric_api()] with `backend = "adbc"` and `numeric_policy = "exact"`.
-#' @examples
-#' \dontrun{
-#' con <- oauth_db_fabric_sql(
-#'   auth$connection,
-#'   server = "example.datawarehouse.fabric.microsoft.com",
-#'   database = "Reporting"
-#' )
-#' output$rows <- shiny::renderTable({
-#'   connection <- con()
-#'   DBI::dbGetQuery(connection, "SELECT TOP (20) name FROM sys.tables")
+#' @examplesIf requireNamespace("fabricQueryR", quietly = TRUE)
+#' shiny::testServer(function(input, output, session) {
+#'   # In an app, use auth from shinyOAuth::oauth_module_server().
+#'   auth <- list(connection = shiny::reactive(NULL))
+#'
+#'   con <- oauth_db_fabric_sql(
+#'     auth$connection,
+#'     server = "example.datawarehouse.fabric.microsoft.com",
+#'     database = "Reporting"
+#'   )
+#'   output$rows <- shiny::renderTable({
+#'     connection <- con()
+#'     DBI::dbGetQuery(connection, "SELECT TOP (20) name FROM sys.tables")
+#'   })
+#' }, {
+#'   # Exercise server setup with a signed-out visitor.
 #' })
-#' }
 #' @seealso [oauth_db_microsoft_client()], [oauth_db_fabric_api()].
 #'   `vignette("fabric", package = "shinyOAuthDB")` has sign-in setup
 #'   and a complete app.
@@ -144,19 +149,24 @@ oauth_db_fabric_sql <- function(
 #' for the selected service first. shinyOAuth obtains or renews tokens when
 #' the callback needs them. Keep the callback in the Shiny session that
 #' created it.
-#' @examples
-#' \dontrun{
-#' # Microsoft client configured with services = "kql":
-#' callback <- oauth_db_fabric(auth$connection, service = "kql")
-#' output$rows <- shiny::renderTable({
-#'   fabricQueryR::fabric_kql_query(
-#'     cluster = "https://example.kusto.fabric.microsoft.com",
-#'     database = "Events",
-#'     query = "Events | take 20",
-#'     token = callback()
-#'   )
+#' @examplesIf requireNamespace("fabricQueryR", quietly = TRUE)
+#' shiny::testServer(function(input, output, session) {
+#'   # In an app, use auth from shinyOAuth::oauth_module_server().
+#'   auth <- list(connection = shiny::reactive(NULL))
+#'
+#'   # Microsoft client configured with services = "kql":
+#'   callback <- oauth_db_fabric(auth$connection, service = "kql")
+#'   output$rows <- shiny::renderTable({
+#'     fabricQueryR::fabric_kql_query(
+#'       cluster = "https://example.kusto.fabric.microsoft.com",
+#'       database = "Events",
+#'       query = "Events | take 20",
+#'       token = callback()
+#'     )
+#'   })
+#' }, {
+#'   # Exercise server setup with a signed-out visitor.
 #' })
-#' }
 #' @seealso [oauth_db_fabric_api()].
 #'   `vignette("fabric", package = "shinyOAuthDB")` has sign-in setup
 #'   and a complete app.
@@ -283,21 +293,26 @@ oauth_db_fabric <- function(
 #' DAX and GraphQL share the Power BI resource and must use the same target;
 #' different resources need different targets. Tokens are obtained when a
 #' service needs them.
-#' @examples
-#' \dontrun{
-#' # Microsoft client configured with services = c("fabric", "onelake"):
-#' fabric <- oauth_db_fabric_api(auth$connection)
-#' lakehouse <- shiny::reactive({
-#'   fabric$call(
-#'     fabricQueryR::fabric_item,
-#'     workspace = "workspace-guid",
-#'     item = "lakehouse-guid"
-#'   )
+#' @examplesIf requireNamespace("fabricQueryR", quietly = TRUE)
+#' shiny::testServer(function(input, output, session) {
+#'   # In an app, use auth from shinyOAuth::oauth_module_server().
+#'   auth <- list(connection = shiny::reactive(NULL))
+#'
+#'   # Microsoft client configured with services = c("fabric", "onelake"):
+#'   fabric <- oauth_db_fabric_api(auth$connection)
+#'   lakehouse <- shiny::reactive({
+#'     fabric$call(
+#'       fabricQueryR::fabric_item,
+#'       workspace = "workspace-guid",
+#'       item = "lakehouse-guid"
+#'     )
+#'   })
+#'   output$rows <- shiny::renderTable({
+#'     lakehouse()$read_table("Orders", limit = 100L)
+#'   })
+#' }, {
+#'   # Exercise server setup with a signed-out visitor.
 #' })
-#' output$rows <- shiny::renderTable({
-#'   lakehouse()$read_table("Orders", limit = 100L)
-#' })
-#' }
 #' @seealso [oauth_db_microsoft_client()], [oauth_db_fabric_sql()].
 #'   `vignette("fabric", package = "shinyOAuthDB")` has sign-in setup
 #'   and a complete app.

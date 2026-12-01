@@ -65,15 +65,22 @@ Your app must close any connections returned by brickster functions.
 }
 
 \examples{
-\dontrun{
-databricks <- oauth_db_databricks_api(
-  auth$connection,
-  host = "example.cloud.databricks.com"
-)
-output$warehouses <- shiny::renderPrint({
-  databricks$call(brickster::db_sql_warehouse_list)
+\dontshow{if (requireNamespace("brickster", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+shiny::testServer(function(input, output, session) {
+  # In an app, use auth from shinyOAuth::oauth_module_server().
+  auth <- list(connection = shiny::reactive(NULL))
+
+  databricks <- oauth_db_databricks_api(
+    auth$connection,
+    host = "example.cloud.databricks.com"
+  )
+  output$warehouses <- shiny::renderPrint({
+    databricks$call(brickster::db_sql_warehouse_list)
+  })
+}, {
+  # Exercise server setup with a signed-out visitor.
 })
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=oauth_db_databricks]{oauth_db_databricks()}}, \code{\link[=oauth_db_databricks_client]{oauth_db_databricks_client()}}.

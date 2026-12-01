@@ -79,19 +79,26 @@ transaction using the connection that started it; get a connection for the
 next operation through \code{con()}.
 }
 \examples{
-\dontrun{
-con <- oauth_db_azure_postgres(
-  auth$connection,
-  host = "example.postgres.database.azure.com",
-  dbname = "reporting",
-  user = "reporting-readers",
-  sslrootcert = "path/to/root-ca.pem"
-)
-output$rows <- shiny::renderTable({
-  connection <- con()
-  DBI::dbGetQuery(connection, "SELECT current_user")
+\dontshow{if (requireNamespace("RPostgres", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+shiny::testServer(function(input, output, session) {
+  # In an app, use auth from shinyOAuth::oauth_module_server().
+  auth <- list(connection = shiny::reactive(NULL))
+
+  con <- oauth_db_azure_postgres(
+    auth$connection,
+    host = "example.postgres.database.azure.com",
+    dbname = "reporting",
+    user = "reporting-readers",
+    sslrootcert = "path/to/root-ca.pem"
+  )
+  output$rows <- shiny::renderTable({
+    connection <- con()
+    DBI::dbGetQuery(connection, "SELECT current_user")
+  })
+}, {
+  # Exercise server setup with a signed-out visitor.
 })
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=oauth_db_microsoft_client]{oauth_db_microsoft_client()}}.

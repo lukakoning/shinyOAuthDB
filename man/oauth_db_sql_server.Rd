@@ -64,6 +64,19 @@ Install odbc and Microsoft ODBC Driver 18 for SQL Server. Use
 Create the helper inside \code{server()} and call \code{con()} before querying.
 See \code{\link[=oauth_db_azure_sql]{oauth_db_azure_sql()}} for connection requirements and options.
 }
+\examples{
+\dontshow{if (requireNamespace("odbc", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+shiny::testServer(function(input, output, session) {
+  authorization <- shiny::reactive(NULL)
+  con <- oauth_db_sql_server(
+    authorization,
+    server = "sql.example.org",
+    database = "Reporting"
+  )
+  output$rows <- shiny::renderTable(DBI::dbGetQuery(con(), "SELECT 1"))
+}, {})
+\dontshow{\}) # examplesIf}
+}
 \seealso{
 \code{\link[=oauth_db_azure_sql]{oauth_db_azure_sql()}}, \code{\link[=oauth_db_microsoft_client]{oauth_db_microsoft_client()}}.
 \code{vignette("azure-sql", package = "shinyOAuthDB")} has sign-in setup

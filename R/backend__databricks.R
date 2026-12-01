@@ -29,18 +29,23 @@
 #' The helper replaces the connection when its token changes. A saved
 #' brickster connection can retain its old token after sign-out, so obtain
 #' the current connection through `con()` for every operation.
-#' @examples
-#' \dontrun{
-#' con <- oauth_db_databricks(
-#'   auth$connection,
-#'   host = "example.cloud.databricks.com",
-#'   warehouse_id = "warehouse-id"
-#' )
-#' output$rows <- shiny::renderTable({
-#'   connection <- con()
-#'   DBI::dbGetQuery(connection, "SELECT current_user()")
+#' @examplesIf requireNamespace("brickster", quietly = TRUE)
+#' shiny::testServer(function(input, output, session) {
+#'   # In an app, use auth from shinyOAuth::oauth_module_server().
+#'   auth <- list(connection = shiny::reactive(NULL))
+#'
+#'   con <- oauth_db_databricks(
+#'     auth$connection,
+#'     host = "example.cloud.databricks.com",
+#'     warehouse_id = "warehouse-id"
+#'   )
+#'   output$rows <- shiny::renderTable({
+#'     connection <- con()
+#'     DBI::dbGetQuery(connection, "SELECT current_user()")
+#'   })
+#' }, {
+#'   # Exercise server setup with a signed-out visitor.
 #' })
-#' }
 #' @seealso [oauth_db_databricks_client()], [oauth_db_databricks_api()].
 #'   `vignette("databricks", package = "shinyOAuthDB")` has sign-in setup
 #'   and a complete app.
@@ -158,16 +163,21 @@ oauth_db_databricks <- function(
 #' Each brickster call gets a current token. Polling and fetching within
 #' that call keep the supplied token. Operations don't retry automatically.
 #' Your app must close any connections returned by brickster functions.
-#' @examples
-#' \dontrun{
-#' databricks <- oauth_db_databricks_api(
-#'   auth$connection,
-#'   host = "example.cloud.databricks.com"
-#' )
-#' output$warehouses <- shiny::renderPrint({
-#'   databricks$call(brickster::db_sql_warehouse_list)
+#' @examplesIf requireNamespace("brickster", quietly = TRUE)
+#' shiny::testServer(function(input, output, session) {
+#'   # In an app, use auth from shinyOAuth::oauth_module_server().
+#'   auth <- list(connection = shiny::reactive(NULL))
+#'
+#'   databricks <- oauth_db_databricks_api(
+#'     auth$connection,
+#'     host = "example.cloud.databricks.com"
+#'   )
+#'   output$warehouses <- shiny::renderPrint({
+#'     databricks$call(brickster::db_sql_warehouse_list)
+#'   })
+#' }, {
+#'   # Exercise server setup with a signed-out visitor.
 #' })
-#' }
 #' @seealso [oauth_db_databricks()], [oauth_db_databricks_client()].
 #'   `vignette("databricks", package = "shinyOAuthDB")` has sign-in setup
 #'   and a complete app.
@@ -335,15 +345,13 @@ oauth_db_databricks_api <- function(
 #'
 #' For Azure Databricks using Microsoft Entra tokens, use
 #' [oauth_db_microsoft_client()] with `services = "databricks_entra"`.
-#' @examples
-#' \dontrun{
+#' @examplesIf interactive() && nzchar(Sys.getenv("OAUTHDB_DATABRICKS_HOST")) && nzchar(Sys.getenv("OAUTHDB_CLIENT_ID"))
 #' client <- oauth_db_databricks_client(
-#'   host = "example.cloud.databricks.com",
+#'   host = Sys.getenv("OAUTHDB_DATABRICKS_HOST"),
 #'   client_id = Sys.getenv("OAUTHDB_CLIENT_ID"),
 #'   client_secret = Sys.getenv("OAUTHDB_CLIENT_SECRET"),
 #'   redirect_uri = "http://localhost:8100"
 #' )
-#' }
 #' @seealso [oauth_db_databricks_provider()].
 #'   `vignette("databricks", package = "shinyOAuthDB")` has sign-in setup
 #'   and a complete app.
@@ -402,6 +410,11 @@ oauth_db_databricks_client <- function(
 #' @seealso [oauth_db_databricks_client()].
 #'   `vignette("databricks", package = "shinyOAuthDB")` has sign-in setup
 #'   and a complete app.
+#' @examplesIf interactive() && nzchar(Sys.getenv("OAUTHDB_DATABRICKS_HOST"))
+#' provider <- oauth_db_databricks_provider(
+#'   Sys.getenv("OAUTHDB_DATABRICKS_HOST"),
+#'   token_auth_style = "public"
+#' )
 #' @export
 oauth_db_databricks_provider <- function(
   host,

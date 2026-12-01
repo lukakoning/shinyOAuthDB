@@ -12,13 +12,11 @@
 #' Google sign-in and token renewal use shinyOAuth; the database helper doesn't
 #' read Application Default Credentials or start the Cloud SQL Auth Proxy.
 #' @examples
-#' \dontrun{
 #' client <- oauth_db_cloud_sql_client(
-#'   client_id = Sys.getenv("OAUTHDB_CLIENT_ID"),
-#'   client_secret = Sys.getenv("OAUTHDB_CLIENT_SECRET"),
+#'   client_id = "example-client-id",
+#'   client_secret = "example-client-secret",
 #'   redirect_uri = "http://localhost:8100"
 #' )
-#' }
 #' @seealso [oauth_db_cloud_sql_postgres()].
 #'   `vignette("cloud-sql", package = "shinyOAuthDB")` has setup and a complete app.
 #' @family sign-in configuration
@@ -95,17 +93,22 @@ oauth_db_cloud_sql_client <- function(
 #' The helper uses manual IAM database authentication with visitor tokens.
 #' It doesn't use a proxy's automatic IAM login or the hosting account's
 #' credentials. Cloud SQL MySQL and SQL Server aren't supported by this helper.
-#' @examples
-#' \dontrun{
-#' con <- oauth_db_cloud_sql_postgres(
-#'   auth$connection, host = "db.example.org", dbname = "reporting",
-#'   user = "analyst@example.org", sslrootcert = "server-ca.pem"
-#' )
-#' output$rows <- shiny::renderTable({
-#'   connection <- con()
-#'   DBI::dbGetQuery(connection, "SELECT current_user")
+#' @examplesIf requireNamespace("RPostgres", quietly = TRUE)
+#' shiny::testServer(function(input, output, session) {
+#'   # In an app, use auth from shinyOAuth::oauth_module_server().
+#'   auth <- list(connection = shiny::reactive(NULL))
+#'
+#'   con <- oauth_db_cloud_sql_postgres(
+#'     auth$connection, host = "db.example.org", dbname = "reporting",
+#'     user = "analyst@example.org", sslrootcert = "server-ca.pem"
+#'   )
+#'   output$rows <- shiny::renderTable({
+#'     connection <- con()
+#'     DBI::dbGetQuery(connection, "SELECT current_user")
+#'   })
+#' }, {
+#'   # Exercise server setup with a signed-out visitor.
 #' })
-#' }
 #' @seealso [oauth_db_cloud_sql_client()].
 #'   `vignette("cloud-sql", package = "shinyOAuthDB")`.
 #' @family database connections

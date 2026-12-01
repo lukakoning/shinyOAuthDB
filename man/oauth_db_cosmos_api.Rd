@@ -116,18 +116,25 @@ operation, never cached across accounts or independent operations.
 }
 
 \examples{
-\dontrun{
-cosmos <- oauth_db_cosmos_api(
-  auth$connection, url = "https://example.documents.azure.com",
-  database = "reporting", container = "orders"
-)
-output$rows <- shiny::renderTable({
-  cosmos$query(
-    "SELECT c.id, c.total FROM c WHERE c.country = @country",
-    parameters = list(country = "NL"), partition_key = "NL"
+\dontshow{if (requireNamespace("jsonlite", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+shiny::testServer(function(input, output, session) {
+  # In an app, use auth from shinyOAuth::oauth_module_server().
+  auth <- list(connection = shiny::reactive(NULL))
+
+  cosmos <- oauth_db_cosmos_api(
+    auth$connection, url = "https://example.documents.azure.com",
+    database = "reporting", container = "orders"
   )
+  output$rows <- shiny::renderTable({
+    cosmos$query(
+      "SELECT c.id, c.total FROM c WHERE c.country = @country",
+      parameters = list(country = "NL"), partition_key = "NL"
+    )
+  })
+}, {
+  # Exercise server setup with a signed-out visitor.
 })
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=oauth_db_cosmos_client]{oauth_db_cosmos_client()}}. \code{vignette("cosmos", package = "shinyOAuthDB")} has registration and role setup.

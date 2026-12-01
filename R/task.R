@@ -48,23 +48,18 @@
 #' scopes. Resolve reactive connection usernames in the owning session;
 #' pass query inputs to `invoke()`.
 #' @examples
-#' \dontrun{
-#' # Once at app startup:
-#' mirai::daemons(2)
-#' shiny::onStop(function() mirai::daemons(0))
-#'
-#' # Inside server(), with con created by a database helper:
-#' rows <- oauth_db_task(con)
-#' shiny::observeEvent(input$load, rows$invoke("SELECT current_user"))
-#' output$rows <- shiny::renderTable(rows$result())
-#'
-#' # An HTTP client uses the same pattern:
-#' orders <- oauth_db_task(postgrest, method = "select")
-#' shiny::observeEvent(input$load_orders, {
-#'   orders$invoke("orders", order = "id.asc", limit = 20L)
+#' shiny::testServer(function(input, output, session) {
+#'   # In an app, use auth$connection from shinyOAuth.
+#'   authorization <- shiny::reactive(NULL)
+#'   postgrest <- oauth_db_postgrest_api(authorization, url = "https://data.example.org")
+#'   orders <- oauth_db_task(postgrest, method = "select")
+#'   shiny::observeEvent(input$load_orders, {
+#'     orders$invoke("orders", order = "id.asc", limit = 20L)
+#'   })
+#'   output$orders <- shiny::renderTable(orders$result())
+#' }, {
+#'   # Leave the task idle until a signed-in visitor requests a query.
 #' })
-#' output$orders <- shiny::renderTable(orders$result())
-#' }
 #' @export
 oauth_db_task <- function(
   source,

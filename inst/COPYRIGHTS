@@ -1,0 +1,4 @@
+The Docker demo patch docker/postgres/patches/validator-audience.patch modifies
+pg_oidc_validator to require an audience in the demo's access tokens. The
+patch contains source context from pg_oidc_validator, copyright 2025 Percona,
+LLC, under the Apache License, Version 2.0. See the accompanying LICENSE.txt.
