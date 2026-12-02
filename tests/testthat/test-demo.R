@@ -216,6 +216,43 @@ test_that("local PostgreSQL and StarRocks apps pass the published port to their 
   }
 })
 
+test_that("StarRocks demo waits for storage on a live backend", {
+  skip_if_not_installed("odbc")
+  skip_if_not_installed("jsonlite")
+  reports <- list(
+    data.frame(Alive = character(), TotalCapacity = character()),
+    data.frame(
+      Alive = c("true", "false"),
+      TotalCapacity = c("0.000 B", "73.000 GB")
+    ),
+    data.frame(Alive = "true", TotalCapacity = "73.000 GB")
+  )
+  statements <- character()
+  local_mocked_bindings(
+    dbConnect = function(...) NULL,
+    dbGetQuery = function(conn, statement) {
+      statements <<- c(statements, statement)
+      reports[[length(statements)]]
+    },
+    dbExecute = function(conn, statement) {
+      statements <<- c(statements, statement)
+      0L
+    },
+    dbDisconnect = function(conn) TRUE,
+    .package = "DBI"
+  )
+  demo <- new.env(parent = globalenv())
+  demo$Sys.sleep <- function(...) NULL
+  sys.source(
+    system.file("docker", "starrocks", "prepare.R", package = "shinyOAuthDB"),
+    envir = demo
+  )
+  expect_identical(
+    head(statements, 4L),
+    c(rep("SHOW BACKENDS", 3L), "CREATE DATABASE reporting")
+  )
+})
+
 test_that("local mode starts infrastructure, copies the CA and cleans up R failures", {
   path <- file.path(withr::local_tempdir(), "local demo with spaces")
   calls <- list()

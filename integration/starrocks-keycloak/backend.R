@@ -20,16 +20,20 @@ fixture_backend <- list(
   prepare = function() {
     con <- starrocks_fixture_admin()
     on.exit(DBI::dbDisconnect(con), add = TRUE)
-    deadline <- Sys.time() + 60
+    deadline <- Sys.time() + 90
     repeat {
       backends <- DBI::dbGetQuery(con, "SHOW BACKENDS")
-      if (
-        nrow(backends) && any(tolower(as.character(backends$Alive)) == "true")
-      ) {
+      # A backend can be alive while TotalCapacity still reads "0.000 B".
+      alive <- tolower(as.character(backends$Alive)) %in% "true"
+      has_storage <- grepl("[1-9]", backends$TotalCapacity)
+      if (any(alive & has_storage)) {
         break
       }
       if (Sys.time() > deadline) {
-        stop("StarRocks backend readiness failed.", call. = FALSE)
+        stop(
+          "StarRocks did not report storage on a live backend.",
+          call. = FALSE
+        )
       }
       Sys.sleep(0.5)
     }
