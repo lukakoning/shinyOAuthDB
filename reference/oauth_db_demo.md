@@ -162,11 +162,11 @@ path <- oauth_db_demo(
   path = tempfile("postgrest-demo-")
 )
 #> ✔ PostgREST demo files are ready at
-#> /tmp/RtmpWmmTJz/postgrest-demo-19884933d358.
+#> /tmp/Rtmp9x5R7S/postgrest-demo-1ca0575e0445.
 #> Edit the app with:
-#> file.edit("/tmp/RtmpWmmTJz/postgrest-demo-19884933d358/local-app/postgrest/app.R")
+#> file.edit("/tmp/Rtmp9x5R7S/postgrest-demo-1ca0575e0445/local-app/postgrest/app.R")
 #> Then start it with:
-#> shinyOAuthDB::oauth_db_demo("postgrest", app = "local", path = "/tmp/RtmpWmmTJz/postgrest-demo-19884933d358")
+#> shinyOAuthDB::oauth_db_demo("postgrest", app = "local", path = "/tmp/Rtmp9x5R7S/postgrest-demo-1ca0575e0445")
 file.exists(file.path(path, "local-app", "postgrest", "app.R"))
 #> [1] TRUE
 
